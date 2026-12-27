@@ -60,7 +60,7 @@ def plain(text):
 
 def run(sentence, lang):
     start = time.time()
-    sent = retry(lambda: call.translate(sentence, "en-IN", lang))
+    sent = retry(lambda: call.careful_translate(sentence, "en-IN", lang))[0]
     translate_time = time.time() - start
     clip, first_sound = voice(sent, lang)
     start = time.time()

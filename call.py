@@ -13,6 +13,7 @@ import secrets
 import sys
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import requests
 from flask import Flask, abort, jsonify, request, send_from_directory
@@ -43,6 +44,14 @@ CHOSEN = set()  # who has already picked a language, so they are only asked once
 CURRENT = {}  # the call going on now, until it goes into the history
 LOG_LOCK = threading.Lock()
 CHECKS = {}   # recent sentences waiting for a meaning check, kept in memory only
+VERDICTS = {}  # checks already done while translating, so they aren't paid for twice
+
+# Careful translation: check the meaning before speaking, and try other settings if it changed.
+CAREFUL = os.environ.get("CAREFUL", "1") != "0"   # CAREFUL=0 turns it off, for speed
+CAREFUL_SECONDS = 4.0   # never hold a sentence longer than this for a better translation
+SCRIPTS = {"hi-IN": ("\u0900", "\u097f"), "bn-IN": ("\u0980", "\u09ff"), "od-IN": ("\u0b00", "\u0b7f")}
+OTHER_SETTINGS = ({"mode": "formal"}, {"model": "sarvam-translate:v1", "mode": "formal"})
+WORKERS = ThreadPoolExecutor(8)
 NAMES_OF = {"en-IN": "English", "hi-IN": "Hindi", "od-IN": "Odia", "bn-IN": "Bengali", "ta-IN": "Tamil", "te-IN": "Telugu",
             "mr-IN": "Marathi", "gu-IN": "Gujarati", "kn-IN": "Kannada", "ml-IN": "Malayalam", "pa-IN": "Punjabi"}
 IDEAS = {}    # suggested questions, only ever shown to you
@@ -532,16 +541,63 @@ def trim(store, keep):
             store.pop(next(iter(store)), None)
 
 
-def translate(text, source, target):
+def translate(text, source, target, setting=None):
     if source == target:
         return text
     body = {"input": text[:1000], "source_language_code": source, "target_language_code": target, "model": "mayura:v1"}
     if source == "en-IN":
         body["mode"] = "modern-colloquial"  # everyday speech, not textbook
+    body.update(setting or {})
     result = core.sarvam("/translate", json=body)["translated_text"]
     if not (result or "").strip():
         raise RuntimeError("The translation came back empty.")
     return result
+
+
+def in_script(text, lang):
+    """A sentence that comes back still wholly in English hasn't been translated."""
+    low, high = SCRIPTS[lang]
+    return any(low <= c <= high for c in text)
+
+
+def careful_translate(heard, source, target):
+    """Returns the translation and, when it was checked, (what it means back, whether that matches).
+    Only used from English: that is the direction the settings were compared in."""
+    first = translate(heard, source, target)
+    if not CAREFUL or source != "en-IN" or target not in SCRIPTS:
+        return first, None
+    started = time.time()
+    deadline = started + CAREFUL_SECONDS
+
+    def judge(sent):
+        back = translate(sent, target, source)
+        return back, same_meaning(heard, back, source)
+
+    def attempt(setting):
+        sent = translate(heard, source, target, setting)
+        return sent, judge(sent) if in_script(sent, target) else None
+
+    def wait(future):
+        try:
+            return future.result(timeout=max(0, deadline - time.time()))
+        except Exception as e:   # too slow or failed: the first translation still goes through
+            print("Careful translation skipped a step:", type(e).__name__, e)
+            return None
+
+    verdict = wait(WORKERS.submit(judge, first)) if in_script(first, target) else None
+    best = first, verdict
+    # An untranslated sentence, or one whose meaning changed, gets a second opinion.
+    if not in_script(first, target) or (verdict and verdict[1] is False):
+        for found in [wait(f) for f in [WORKERS.submit(attempt, s) for s in OTHER_SETTINGS]]:
+            if not found or not found[1]:
+                continue
+            if found[1][1] is True:
+                best = found
+                break
+            if not in_script(best[0], target):
+                best = found
+    core.log_time("careful-check", started)
+    return best
 
 
 def speech_job(text, lang, voice):
@@ -592,7 +648,7 @@ def translate_and_deliver(role):
             return jsonify(error="I didn't catch that."), 422
         if is_repeat(heard):
             return jsonify(error="Already said."), 422
-        text = translate(heard, source, target)
+        text, verdict = careful_translate(heard, source, target)
         if source != target and is_repeat(text):   # an echo can come back worded differently
             return jsonify(error="Already said."), 422
     except (RuntimeError, requests.RequestException, KeyError) as e:
@@ -613,8 +669,12 @@ def translate_and_deliver(role):
     if source != target:  # checked afterwards, so it never delays the call
         check_id = secrets.token_hex(8)
         CHECKS[check_id] = (role, heard, text, source, target)
+        if verdict and verdict[1] is not None:
+            VERDICTS[check_id] = verdict
         while len(CHECKS) > 20:
-            CHECKS.pop(next(iter(CHECKS)), None)
+            old = next(iter(CHECKS))
+            CHECKS.pop(old, None)
+            VERDICTS.pop(old, None)
     return jsonify(heard=heard, check=check_id)
 
 
@@ -648,6 +708,10 @@ def check_meaning(key, check_id):
     if not item or item[0] != role:
         abort(404)
     _, heard, sent, source, target = item
+    if check_id in VERDICTS:
+        back, same = VERDICTS.pop(check_id)
+        CHECKS.pop(check_id, None)
+        return jsonify(back=back, same=same)
     try:
         back = translate(sent, target, source)
     except (RuntimeError, requests.RequestException, KeyError) as e:

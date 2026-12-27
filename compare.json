@@ -1,0 +1,2162 @@
+[
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "Have you eaten?",
+  "setting": "current",
+  "sent": "ଖାଇସାରିଛନ୍ତି କି?",
+  "seconds": 1.07,
+  "back": "Finished eating?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "Have you eaten?",
+  "setting": "formal",
+  "sent": "ଖାଇଲେଣି କି?",
+  "seconds": 1.04,
+  "back": "Have you eaten?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "Have you eaten?",
+  "setting": "sarvam-translate",
+  "sent": "ତୁମେ ଖାଇଲ କି?",
+  "seconds": 1.04,
+  "back": "Did you eat?",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "I miss you a lot.",
+  "setting": "current",
+  "sent": "ମୁଁ ଆପଣଙ୍କୁ ବହୁତ miss କରୁଛି।",
+  "seconds": 0.59,
+  "back": "I'm missing you, darling.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "I miss you a lot.",
+  "setting": "formal",
+  "sent": "ମୁଁ ଆପଣଙ୍କୁ ବହୁତ ମନେ ପକାଇଛି।",
+  "seconds": 0.65,
+  "back": "I miss you so much.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "I miss you a lot.",
+  "setting": "sarvam-translate",
+  "sent": "ମୁଁ ତୁମକୁ ବହୁତ ମନେ ପକାଉଛି।",
+  "seconds": 0.68,
+  "back": "I miss you so much.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "Did you take your medicine this morning?",
+  "setting": "current",
+  "sent": "ଆପଣ ଆଜି ସକାଳେ medicine-ଟା ନେଇଛନ୍ତି କି?",
+  "seconds": 0.65,
+  "back": "Did you take your medicine this morning?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "Did you take your medicine this morning?",
+  "setting": "formal",
+  "sent": "ଆଜି ସକାଳେ ଆପଣ ଆପଣଙ୍କର ଔଷଧ ନେଇଥିଲେ କି?",
+  "seconds": 0.76,
+  "back": "Did you take your medicine this morning?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "Did you take your medicine this morning?",
+  "setting": "sarvam-translate",
+  "sent": "ଆଜି ସକାଳେ ତୁମେ ତୁମର ଔଷଧ ଖାଇଥିଲ କି?",
+  "seconds": 0.73,
+  "back": "This morning, did you take your medicine?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "I will visit you next month.",
+  "setting": "current",
+  "sent": "ମୁଁ next month ଆପଣଙ୍କୁ visit କରିବି।",
+  "seconds": 0.61,
+  "back": "I will visit you next month.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "I will visit you next month.",
+  "setting": "formal",
+  "sent": "ମୁଁ ଆସନ୍ତା ମାସରେ ଆପଣଙ୍କୁ ଭେଟିବି।",
+  "seconds": 0.7,
+  "back": "I will see you next month.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "I will visit you next month.",
+  "setting": "sarvam-translate",
+  "sent": "ମୁଁ ଆସନ୍ତା ମାସରେ ତୁମକୁ ଭେଟିବାକୁ ଆସିବି।",
+  "seconds": 0.68,
+  "back": "I will visit you next month.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "What did you cook today?",
+  "setting": "current",
+  "sent": "ଆଜି ଆପଣ କଣ ରାନ୍ଧିଲେ?",
+  "seconds": 0.7,
+  "back": "What did you cook today?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "What did you cook today?",
+  "setting": "formal",
+  "sent": "ଆପଣ ଆଜି କ’ଣ ରୋଷେଇ କଲେ?",
+  "seconds": 0.65,
+  "back": "What did you cook today?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "What did you cook today?",
+  "setting": "sarvam-translate",
+  "sent": "ଆଜି ତୁମେ କ’ଣ ରାନ୍ଧିଲ?",
+  "seconds": 0.64,
+  "back": "What did you cook today?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "My exam is on Friday.",
+  "setting": "current",
+  "sent": "ମୋର exam Friday-ରେ।",
+  "seconds": 0.68,
+  "back": "My exams are on Friday.",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "My exam is on Friday.",
+  "setting": "formal",
+  "sent": "ମୋର ପରୀକ୍ଷା ଶୁକ୍ରବାର ଦିନ।",
+  "seconds": 0.63,
+  "back": "My exams are on Friday.",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "My exam is on Friday.",
+  "setting": "sarvam-translate",
+  "sent": "ମୋର ପରୀକ୍ଷା ଶୁକ୍ରବାର ଦିନ ଅଛି।",
+  "seconds": 0.7,
+  "back": "I have my exams on Friday.",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "Please do not go out in the heat.",
+  "setting": "current",
+  "sent": "Please ଗରମ-ରେ ବାହାରକୁ ଯାଆନ୍ତୁ ନାହିଁ।",
+  "seconds": 0.72,
+  "back": "Please don't go out in the heat.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "Please do not go out in the heat.",
+  "setting": "formal",
+  "sent": "ଦୟାକରି ଗରମରେ ବାହାରକୁ ଯାଆନ୍ତୁ ନାହିଁ।",
+  "seconds": 0.73,
+  "back": "Please don't go out in the heat.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "Please do not go out in the heat.",
+  "setting": "sarvam-translate",
+  "sent": "ଦୟାକରି ଗରମରେ ବାହାରକୁ ଯାଆନ୍ତୁ ନାହିଁ।",
+  "seconds": 0.71,
+  "back": "Please don't go out in the heat.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "Can you teach me how to make your dal?",
+  "setting": "current",
+  "sent": "ଆପଣଙ୍କର ଡାଲି କିପରି ତିଆରି ହୁଏ ମୋତେ ଶିଖାଇ ପାରିବେ କି?",
+  "seconds": 0.71,
+  "back": "Can you teach me how to make dal?",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "Can you teach me how to make your dal?",
+  "setting": "formal",
+  "sent": "ଆପଣ ଆପଣଙ୍କର ଦાળ କିପରି ପ୍ରସ୍ତୁତ କରନ୍ତି ମୋତେ ଶିଖାଇ ପାରିବେ କି?",
+  "seconds": 0.75,
+  "back": "Can you teach me how to make dal?",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "Can you teach me how to make your dal?",
+  "setting": "sarvam-translate",
+  "sent": "ଆପଣ ମୋତେ ଆପଣଙ୍କ ଡାଲି କିପରି ତିଆରି କରିବେ ତାହା ଶିଖାଇ ପାରିବେ କି?",
+  "seconds": 0.77,
+  "back": "Can you teach me how to make dal?",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "I did not sleep well last night.",
+  "setting": "current",
+  "sent": "ଗତକାଲି ରାତିରେ ମୋର ନିଦ ଭଲରେ ହୋଇନଥିଲା।",
+  "seconds": 0.66,
+  "back": "I had a very bad sleep last night.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "I did not sleep well last night.",
+  "setting": "formal",
+  "sent": "ଗତକାଲି ରାତିରେ ମୁଁ ଭଲରେ ଶୋଇ ପାରିଲି ନାହିଁ।",
+  "seconds": 0.66,
+  "back": "I had a very bad sleep last night.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "I did not sleep well last night.",
+  "setting": "sarvam-translate",
+  "sent": "ମୋର ଗତ ରାତିରେ ଭଲ ନିଦ ହେଲାନାହିଁ।",
+  "seconds": 0.7,
+  "back": "I had terrible sleep last night.",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "How is your knee now?",
+  "setting": "current",
+  "sent": "ଆପଣଙ୍କର knee ଏବେ କେମିତି ଅଛି?",
+  "seconds": 0.69,
+  "back": "How is your knee today?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "How is your knee now?",
+  "setting": "formal",
+  "sent": "ଆପଣଙ୍କର କିଡନୀ ଏବେ କେମିତି ଅଛି?",
+  "seconds": 0.71,
+  "back": "How is your kidney functioning now?",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "How is your knee now?",
+  "setting": "sarvam-translate",
+  "sent": "ତୁମର ଆଣ୍ଠୁ ଏବେ କେମିତି ଅଛି?",
+  "seconds": 0.78,
+  "back": "How are your knees now?",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "We reached home at nine o'clock.",
+  "setting": "current",
+  "sent": "ଆମେ ନଅଟା ବେଳେ ଘର ପହଞ୍ଚିଗଲୁ।",
+  "seconds": 0.61,
+  "back": "We reached home at around nine.",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "We reached home at nine o'clock.",
+  "setting": "formal",
+  "sent": "ଆମେ ନଅଟା ବେଳେ ଘରେ ପହଞ୍ଚିଲୁ।",
+  "seconds": 0.7,
+  "back": "We reached home at around nine.",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "We reached home at nine o'clock.",
+  "setting": "sarvam-translate",
+  "sent": "ଆମେ ନଅଟା ବେଳକୁ ଘରେ ପହଞ୍ଚିଲୁ।",
+  "seconds": 0.86,
+  "back": "We reached home at around nine.",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "Happy birthday, I love you.",
+  "setting": "current",
+  "sent": "Happy birthday, I love you.",
+  "seconds": 0.8,
+  "back": "Happy birthday, I love you.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "Happy birthday, I love you.",
+  "setting": "formal",
+  "sent": "ଶୁଭ ଜନ୍ମଦିନ, ମୁଁ ଆପଣଙ୍କୁ ଭଲପାଏ।",
+  "seconds": 0.74,
+  "back": "Happy birthday my dear girl.",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "od-IN",
+  "sentence": "Happy birthday, I love you.",
+  "setting": "sarvam-translate",
+  "sent": "ଜନ୍ମଦିନର ଶୁଭେଚ୍ଛା, ମୁଁ ତୁମକୁ ଭଲପାଏ।",
+  "seconds": 0.7,
+  "back": "Happy birthday my dear girl and I love you very much.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "Have you eaten?",
+  "setting": "current",
+  "sent": "क्या आपने खाना खाया है?",
+  "seconds": 0.67,
+  "back": "Did you have your meal?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "Have you eaten?",
+  "setting": "formal",
+  "sent": "क्या आपने खाना खाया है?",
+  "seconds": 0.63,
+  "back": "Have you eaten?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "Have you eaten?",
+  "setting": "sarvam-translate",
+  "sent": "क्या तुमने खाना खा लिया?",
+  "seconds": 0.76,
+  "back": "Did you eat?",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "I miss you a lot.",
+  "setting": "current",
+  "sent": "मैं आपको बहुत miss करती हूँ।",
+  "seconds": 0.75,
+  "back": "I'm really missing you.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "I miss you a lot.",
+  "setting": "formal",
+  "sent": "मैं आपको बहुत याद करती हूँ।",
+  "seconds": 0.59,
+  "back": "I miss you so much.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "I miss you a lot.",
+  "setting": "sarvam-translate",
+  "sent": "मुझे तुम्हारी बहुत याद आती है।",
+  "seconds": 0.66,
+  "back": "I miss you so much.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "Did you take your medicine this morning?",
+  "setting": "current",
+  "sent": "क्या आपने आज सुबह अपनी medicine ली?",
+  "seconds": 0.83,
+  "back": "Have you taken your medicine this morning?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "Did you take your medicine this morning?",
+  "setting": "formal",
+  "sent": "क्या आपने आज सुबह अपनी दवा ली?",
+  "seconds": 0.64,
+  "back": "Did you take your medicine this morning?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "Did you take your medicine this morning?",
+  "setting": "sarvam-translate",
+  "sent": "क्या तुमने आज सुबह अपनी दवा ली?",
+  "seconds": 0.65,
+  "back": "Did you take your medicine this morning?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "I will visit you next month.",
+  "setting": "current",
+  "sent": "मैं अगले month आपसे मिलूँगी।",
+  "seconds": 0.7,
+  "back": "I will see you next month.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "I will visit you next month.",
+  "setting": "formal",
+  "sent": "मैं अगले महीने आपसे मिलने आऊँगी।",
+  "seconds": 0.72,
+  "back": "I will visit you next month.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "I will visit you next month.",
+  "setting": "sarvam-translate",
+  "sent": "मैं अगले महीने तुमसे मिलने आऊँगी।",
+  "seconds": 0.61,
+  "back": "I will visit you next month.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "What did you cook today?",
+  "setting": "current",
+  "sent": "आज आपने क्या बनाया?",
+  "seconds": 0.59,
+  "back": "What did you make today?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "What did you cook today?",
+  "setting": "formal",
+  "sent": "आपने आज क्या बनाया है?",
+  "seconds": 0.62,
+  "back": "What have you made today?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "What did you cook today?",
+  "setting": "sarvam-translate",
+  "sent": "आज तुमने क्या पकाया?",
+  "seconds": 0.58,
+  "back": "What did you cook today?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "My exam is on Friday.",
+  "setting": "current",
+  "sent": "मेरा exam Friday को है।",
+  "seconds": 0.68,
+  "back": "I have a test on Friday.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "My exam is on Friday.",
+  "setting": "formal",
+  "sent": "मेरी परीक्षा शुक्रवार को है।",
+  "seconds": 0.61,
+  "back": "My exams are on Friday.",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "My exam is on Friday.",
+  "setting": "sarvam-translate",
+  "sent": "मेरी परीक्षा शुक्रवार को है।",
+  "seconds": 0.56,
+  "back": "My exams are on Friday.",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "Please do not go out in the heat.",
+  "setting": "current",
+  "sent": "Please heat में बाहर मत जाइए।",
+  "seconds": 0.74,
+  "back": "Please don't go outside in the heat.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "Please do not go out in the heat.",
+  "setting": "formal",
+  "sent": "कृपया गर्मी में बाहर न जाएँ।",
+  "seconds": 1.01,
+  "back": "Please don't go out during the heat.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "Please do not go out in the heat.",
+  "setting": "sarvam-translate",
+  "sent": "कृपया गर्मी में बाहर न जाएँ।",
+  "seconds": 0.64,
+  "back": "Please don't go out during the heat.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "Can you teach me how to make your dal?",
+  "setting": "current",
+  "sent": "क्या आप मुझे अपनी dal बनाने का तरीका सिखा सकते हैं?",
+  "seconds": 0.64,
+  "back": "Can you teach me how to make dal?",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "Can you teach me how to make your dal?",
+  "setting": "formal",
+  "sent": "क्या आप मुझे अपनी दाल बनाना सिखा सकते हैं?",
+  "seconds": 0.78,
+  "back": "Can you teach me how to make dal?",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "Can you teach me how to make your dal?",
+  "setting": "sarvam-translate",
+  "sent": "क्या आप मुझे अपनी दाल बनाना सिखा सकती हैं?",
+  "seconds": 0.6,
+  "back": "Can you teach me how to make dal?",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "I did not sleep well last night.",
+  "setting": "current",
+  "sent": "मैं कल रात ठीक से सो नहीं पाई।",
+  "seconds": 0.64,
+  "back": "I had a really bad sleep last night.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "I did not sleep well last night.",
+  "setting": "formal",
+  "sent": "कल रात मुझे ठीक से नींद नहीं आई।",
+  "seconds": 0.65,
+  "back": "I had a very bad sleep last night.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "I did not sleep well last night.",
+  "setting": "sarvam-translate",
+  "sent": "मुझे कल रात अच्छी नींद नहीं आई।",
+  "seconds": 0.71,
+  "back": "I had a very bad sleep last night.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "How is your knee now?",
+  "setting": "current",
+  "sent": "आपका knee अब कैसा है?",
+  "seconds": 0.68,
+  "back": "How's your knee feeling?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "How is your knee now?",
+  "setting": "formal",
+  "sent": "आपका घुटना अब कैसा है?",
+  "seconds": 0.69,
+  "back": "How is your knee now?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "How is your knee now?",
+  "setting": "sarvam-translate",
+  "sent": "अब तुम्हारा घुटना कैसा है?",
+  "seconds": 0.65,
+  "back": "How is your knee now?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "We reached home at nine o'clock.",
+  "setting": "current",
+  "sent": "हम nine o'clock पर घर पहुँच गए।",
+  "seconds": 0.62,
+  "back": "We reached home at 9.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "We reached home at nine o'clock.",
+  "setting": "formal",
+  "sent": "हम नौ बजे घर पहुँचे।",
+  "seconds": 0.61,
+  "back": "We reached home at 9.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "We reached home at nine o'clock.",
+  "setting": "sarvam-translate",
+  "sent": "हम नौ बजे घर पहुँचीं।",
+  "seconds": 0.59,
+  "back": "I reached home at 9.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "Happy birthday, I love you.",
+  "setting": "current",
+  "sent": "Happy birthday, I love you.",
+  "seconds": 40.01,
+  "back": "Happy birthday, I love you.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "Happy birthday, I love you.",
+  "setting": "formal",
+  "sent": "जन्मदिन की बधाई, मैं आपको प्यार करती हूँ।",
+  "seconds": 2.97,
+  "back": "Happy birthday my dear girl and I love you very much.",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "hi-IN",
+  "sentence": "Happy birthday, I love you.",
+  "setting": "sarvam-translate",
+  "sent": "जन्मदिन मुबारक हो, मैं तुमसे प्यार करता/करती हूँ।",
+  "seconds": 0.69,
+  "back": "Happy birthday to the most awesome person, whoever you are.",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "Have you eaten?",
+  "setting": "current",
+  "sent": "আপনি কি খেয়েছেন?",
+  "seconds": 0.64,
+  "back": "What did you eat?",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "Have you eaten?",
+  "setting": "formal",
+  "sent": "খাওয়া হয়েছে?",
+  "seconds": 1.08,
+  "back": "Has it been eaten?",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "Have you eaten?",
+  "setting": "sarvam-translate",
+  "sent": "আপনি খেয়েছেন তো?",
+  "seconds": 0.6,
+  "back": "Have you eaten?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "I miss you a lot.",
+  "setting": "current",
+  "sent": "আমি আপনাকে অনেক miss করছি।",
+  "seconds": 2.76,
+  "back": "I'm missing you, darling.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "I miss you a lot.",
+  "setting": "formal",
+  "sent": "আমি আপনাকে অনেক মিস করি।",
+  "seconds": 8.1,
+  "back": "I miss you so much.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "I miss you a lot.",
+  "setting": "sarvam-translate",
+  "sent": "তোমাকে খুব মিস করি।",
+  "seconds": 0.66,
+  "back": "I miss you so much.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "Did you take your medicine this morning?",
+  "setting": "current",
+  "sent": "আপনি কি আজ সকালে medicine-টা নিয়েছেন?",
+  "seconds": 8.23,
+  "back": "Have you taken your medicine this morning?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "Did you take your medicine this morning?",
+  "setting": "formal",
+  "sent": "আজ সকালে আপনি কি আপনার ওষুধটি গ্রহণ করেছিলেন?",
+  "seconds": 0.69,
+  "back": "Did you take your medicine this morning?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "Did you take your medicine this morning?",
+  "setting": "sarvam-translate",
+  "sent": "আজ সকালে তুমি কি তোমার ওষুধ খেয়েছিলে?",
+  "seconds": 0.68,
+  "back": "Did you take your medicine this morning?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "I will visit you next month.",
+  "setting": "current",
+  "sent": "আমি next month আপনার সাথে দেখা করবো।",
+  "seconds": 0.62,
+  "back": "I will see you next month.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "I will visit you next month.",
+  "setting": "formal",
+  "sent": "আমি আগামী মাসে আপনার সঙ্গে দেখা করতে আসব।",
+  "seconds": 0.64,
+  "back": "I will visit you next month.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "I will visit you next month.",
+  "setting": "sarvam-translate",
+  "sent": "আমি अगले মাসে তোমার সাথে দেখা করব।",
+  "seconds": 0.71,
+  "back": "I will see you next month.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "What did you cook today?",
+  "setting": "current",
+  "sent": "আজকে আপনি কী রান্না করেছেন?",
+  "seconds": 0.61,
+  "back": "What did you cook today?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "What did you cook today?",
+  "setting": "formal",
+  "sent": "আজকে কী রান্না করেছেন?",
+  "seconds": 2.82,
+  "back": "What did you cook today?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "What did you cook today?",
+  "setting": "sarvam-translate",
+  "sent": "আজ তুমি কী রান্না করেছ?",
+  "seconds": 0.58,
+  "back": "What did you cook today?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "My exam is on Friday.",
+  "setting": "current",
+  "sent": "আমার exam Friday-তে।",
+  "seconds": 2.86,
+  "back": "My exams are on Friday.",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "My exam is on Friday.",
+  "setting": "formal",
+  "sent": "আমার পরীক্ষা শুক্রবার।",
+  "seconds": 2.82,
+  "back": "My exams are on Friday.",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "My exam is on Friday.",
+  "setting": "sarvam-translate",
+  "sent": "আমার পরীক্ষা শুক্রবারে।",
+  "seconds": 0.65,
+  "back": "My exams are on Friday.",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "Please do not go out in the heat.",
+  "setting": "current",
+  "sent": "Please, heat-এ বাইরে যাবেন না।",
+  "seconds": 0.64,
+  "back": "Please don't go outside in the heat.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "Please do not go out in the heat.",
+  "setting": "formal",
+  "sent": "দয়া করে গরমে বাইরে যাবেন না।",
+  "seconds": 0.72,
+  "back": "Please don't go out in the heat.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "Please do not go out in the heat.",
+  "setting": "sarvam-translate",
+  "sent": "অনুগ্রহ করে গরমে বাইরে যাবেন না।",
+  "seconds": 0.59,
+  "back": "Please don't go out in the heat.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "Can you teach me how to make your dal?",
+  "setting": "current",
+  "sent": "আপনি কি আমাকে আপনার ডাল-টা বানাতে শেখাতে পারবেন?",
+  "seconds": 2.95,
+  "back": "Would you be able to teach me how to make dal?",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "Can you teach me how to make your dal?",
+  "setting": "formal",
+  "sent": "আপনার দাল কিভাবে তৈরি করতে হয়, তা কি আমাকে শিখিয়ে দিতে পারবেন?",
+  "seconds": 2.91,
+  "back": "Can you teach me how to make dal?",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "Can you teach me how to make your dal?",
+  "setting": "sarvam-translate",
+  "sent": "আপনি কি আমাকে আপনার ডাল তৈরি করা শেখাতে পারেন?",
+  "seconds": 0.66,
+  "back": "Can you teach me how to make dal?",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "I did not sleep well last night.",
+  "setting": "current",
+  "sent": "গতকাল রাতে আমার ঘুম ভালো হয়নি।",
+  "seconds": 0.71,
+  "back": "I had a very bad sleep last night.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "I did not sleep well last night.",
+  "setting": "formal",
+  "sent": "গত রাত্রে আমি ভালো ঘুম করিনি।",
+  "seconds": 0.85,
+  "back": "I had a very bad sleep last night.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "I did not sleep well last night.",
+  "setting": "sarvam-translate",
+  "sent": "আমার গত রাতে ভালো ঘুম হয়নি।",
+  "seconds": 0.64,
+  "back": "I had a very bad sleep last night.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "How is your knee now?",
+  "setting": "current",
+  "sent": "আপনার knee এখন কেমন?",
+  "seconds": 14.3,
+  "back": "How's your knee feeling?",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "How is your knee now?",
+  "setting": "formal",
+  "sent": "আপনার হাঁটু এখন কেমন?",
+  "seconds": 0.68,
+  "back": "How're your knocks?",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "How is your knee now?",
+  "setting": "sarvam-translate",
+  "sent": "তোমার হাঁটু এখন কেমন আছে?",
+  "seconds": 0.66,
+  "back": "How are your knees feeling right now?",
+  "kept": false
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "We reached home at nine o'clock.",
+  "setting": "current",
+  "sent": "আমরা nine o'clock-এ বাড়ি পৌঁছলাম।",
+  "seconds": 0.63,
+  "back": "We reached home at 9.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "We reached home at nine o'clock.",
+  "setting": "formal",
+  "sent": "আমরা নয়টয়ে বাড়ি পৌঁছে গিয়েছিলাম।",
+  "seconds": 0.75,
+  "back": "We had reached home by 9 pm.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "We reached home at nine o'clock.",
+  "setting": "sarvam-translate",
+  "sent": "আমরা ন'টায় বাড়ি পৌঁছেছিলাম।",
+  "seconds": 0.58,
+  "back": "We reached home at 9.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "Happy birthday, I love you.",
+  "setting": "current",
+  "sent": "Happy birthday, I love you.",
+  "seconds": 1.17,
+  "back": "Happy birthday, I love you.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "Happy birthday, I love you.",
+  "setting": "formal",
+  "sent": "শুভ জন্মদিন, আমি তোমাকে ভালোবাসি।",
+  "seconds": 1.13,
+  "back": "Happy birthday my dear girl I love you.",
+  "kept": true
+ },
+ {
+  "group": "first",
+  "lang": "bn-IN",
+  "sentence": "Happy birthday, I love you.",
+  "setting": "sarvam-translate",
+  "sent": "শুভ জন্মদিন, আমি তোমাকে ভালোবাসি।",
+  "seconds": 0.58,
+  "back": "Happy birthday my dear girl I love you.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "Did you sleep well?",
+  "setting": "current",
+  "sent": "ଆପଣ ଭଲରେ ଶୋଇଛନ୍ତି କି?",
+  "seconds": 2.81,
+  "back": "Are you sleeping well?",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "Did you sleep well?",
+  "setting": "formal",
+  "sent": "ରାତି ଭଲରେ କଟିଲା କି?",
+  "seconds": 1.22,
+  "back": "Did you have a good sleep last night?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "Did you sleep well?",
+  "setting": "sarvam-translate",
+  "sent": "ତୁମେ ଭଲରେ ଶୋଇଥିଲ କି?",
+  "seconds": 0.63,
+  "back": "Raise your hand if you slept like a dream.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "My stomach hurts a little.",
+  "setting": "current",
+  "sent": "ମୋର ପେଟ ଟିକେ କଷ୍ଟ ହେଉଛି।",
+  "seconds": 0.62,
+  "back": "I'm stomach...",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "My stomach hurts a little.",
+  "setting": "formal",
+  "sent": "ମୋର ପେଟ ଟିକିଏ ଯନ୍ତ୍ରଣା ହେଉଛି।",
+  "seconds": 0.71,
+  "back": "I'm stomach.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "My stomach hurts a little.",
+  "setting": "sarvam-translate",
+  "sent": "ମୋ ପେଟ ଟିକେ କଷ୍ଟ ହେଉଛି।",
+  "seconds": 0.65,
+  "back": "I'm stomach.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "When are you coming home?",
+  "setting": "current",
+  "sent": "ଆପଣ କେତେବେଳେ ଘରକୁ ଆସୁଛନ୍ତି?",
+  "seconds": 2.83,
+  "back": "When are you coming home?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "When are you coming home?",
+  "setting": "formal",
+  "sent": "ଆପଣ କେବେ ଘରକୁ ଆସିବେ?",
+  "seconds": 0.6,
+  "back": "When will you be home?",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "When are you coming home?",
+  "setting": "sarvam-translate",
+  "sent": "ତୁମେ ଘରକୁ କେବେ ଆସୁଛ?",
+  "seconds": 0.63,
+  "back": "When are you coming home?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "I got good marks in school.",
+  "setting": "current",
+  "sent": "ମୁଁ school-ରେ ଭଲ marks ପାଇଛି।",
+  "seconds": 1.21,
+  "back": "I did well in school.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "I got good marks in school.",
+  "setting": "formal",
+  "sent": "ମୁଁ ବିଦ୍ୟାଳୟରେ ଉତ୍ତମ ମାର୍କ ପାଇଥିଲି ।",
+  "seconds": 0.65,
+  "back": "I scored really well in my school.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "I got good marks in school.",
+  "setting": "sarvam-translate",
+  "sent": "ମୁଁ ସ୍କୁଲରେ ଭଲ ନମ୍ବର ପାଇଲି।",
+  "seconds": 0.65,
+  "back": "I scored very well in my school.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "Is it raining there?",
+  "setting": "current",
+  "sent": "ସେଠି ବର୍ଷା ହେଉଛି କି?",
+  "seconds": 1.34,
+  "back": "Is it raining there?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "Is it raining there?",
+  "setting": "formal",
+  "sent": "ସେଠାରେ ବର୍ଷା ହେଉଛି କି?",
+  "seconds": 2.79,
+  "back": "Is it raining there?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "Is it raining there?",
+  "setting": "sarvam-translate",
+  "sent": "ସେଠାରେ ବର୍ଷା ହେଉଛି କି?",
+  "seconds": 0.62,
+  "back": "Is it raining there?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "Please send me a photo of the garden.",
+  "setting": "current",
+  "sent": "Garden-ର photo-ଟିଏ please ମୋତେ send କରନ୍ତୁ।",
+  "seconds": 0.71,
+  "back": "I would invite you to take a picture of the garden.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "Please send me a photo of the garden.",
+  "setting": "formal",
+  "sent": "ଦୟାକରି ମୋତେ ଉଦ୍ୟାନର ଏକ ଫଟୋ ପଠାନ୍ତୁ।",
+  "seconds": 2.82,
+  "back": "Please send me a picture of the park.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "Please send me a photo of the garden.",
+  "setting": "sarvam-translate",
+  "sent": "ଦୟାକରି ମୋତେ ବଗିଚାର ଏକ ଫଟୋ ପଠାନ୍ତୁ।",
+  "seconds": 0.76,
+  "back": "Please send me a picture of the garden.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "My father is at work.",
+  "setting": "current",
+  "sent": "ମୋ ବାପା କାମରେ ଅଛନ୍ତି।",
+  "seconds": 0.62,
+  "back": "My father is at work.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "My father is at work.",
+  "setting": "formal",
+  "sent": "ମୋ ବାପା କାମରେ ଅଛନ୍ତି।",
+  "seconds": 0.61,
+  "back": "My father is at work.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "My father is at work.",
+  "setting": "sarvam-translate",
+  "sent": "ମୋ ବାପା କାମରେ ଅଛନ୍ତି।",
+  "seconds": 0.63,
+  "back": "My father is at work.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "Did your sister call you?",
+  "setting": "current",
+  "sent": "ଆପଣଙ୍କ ଭଉଣୀ ଆପଣଙ୍କୁ call କରିଥିଲେ କି?",
+  "seconds": 0.71,
+  "back": "Did your sister call you?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "Did your sister call you?",
+  "setting": "formal",
+  "sent": "ଆପଣଙ୍କ ଭଉଣୀ ଆପଣଙ୍କୁ ଫୋନ୍‌ କରିଥିଲେ କି?",
+  "seconds": 0.76,
+  "back": "Did your sister call you?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "Did your sister call you?",
+  "setting": "sarvam-translate",
+  "sent": "ତୁମ ଭଉଣୀ ତୁମକୁ ଡାକିଥିଲେ କି?",
+  "seconds": 0.67,
+  "back": "Did your sister call you?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "I am learning to cook rice.",
+  "setting": "current",
+  "sent": "ମୁଁ ଚାଉଳ ରାନ୍ଧିବା ଶିଖୁଛି।",
+  "seconds": 2.83,
+  "back": "I'm learning to cook rice.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "I am learning to cook rice.",
+  "setting": "formal",
+  "sent": "ମୁଁ ଚାଉଳ ରୋଷେଇ କରିବା ଶିଖୁଛି।",
+  "seconds": 0.67,
+  "back": "I'm learning to cook rice.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "I am learning to cook rice.",
+  "setting": "sarvam-translate",
+  "sent": "ମୁଁ ଭାତ ରାନ୍ଧିବା ଶିଖୁଛି।",
+  "seconds": 0.69,
+  "back": "I'm learning to cook rice.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "Take care of your back.",
+  "setting": "current",
+  "sent": "ଆପଣଙ୍କ back-ର ଯତ୍ନ ନିଅନ୍ତୁ।",
+  "seconds": 0.71,
+  "back": "Take care of your back.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "Take care of your back.",
+  "setting": "formal",
+  "sent": "ଆପଣଙ୍କ ପିଠିର ଯତ୍ନ ନିଅନ୍ତୁ।",
+  "seconds": 2.97,
+  "back": "Take care of your back.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "Take care of your back.",
+  "setting": "sarvam-translate",
+  "sent": "ନିଜ ପିଠିର ଯତ୍ନ ନିଅନ୍ତୁ।",
+  "seconds": 0.62,
+  "back": "Take care of your back.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "We will call again on Saturday.",
+  "setting": "current",
+  "sent": "ଆମେ Saturday-ରେ ପୁଣି call କରିବୁ।",
+  "seconds": 0.69,
+  "back": "We will call you back on Saturday.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "We will call again on Saturday.",
+  "setting": "formal",
+  "sent": "ଆମେ ଶନିବାର ଦିନ ପୁନର୍ବାର ଫୋନ୍‍ କରିବୁ।",
+  "seconds": 2.93,
+  "back": "We will call you back on Saturday.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "We will call again on Saturday.",
+  "setting": "sarvam-translate",
+  "sent": "ଆମେ ଶନିବାର ପୁଣି ଥରେ ଫୋନ୍ କରିବୁ।",
+  "seconds": 0.74,
+  "back": "We will call you back on Saturday.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "I made this drawing for you.",
+  "setting": "current",
+  "sent": "ମୁଁ ଆପଣଙ୍କ ପାଇଁ ଏହି drawing-ଟି ତିଆରି କରିଛି।",
+  "seconds": 2.87,
+  "back": "I made this drawing to help you.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "I made this drawing for you.",
+  "setting": "formal",
+  "sent": "ମୁଁ ଆପଣଙ୍କ ପାଇଁ ଏହି ଚିତ୍ରଟି ଆଙ୍କିଛି।",
+  "seconds": 2.81,
+  "back": "I painted this for you.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "od-IN",
+  "sentence": "I made this drawing for you.",
+  "setting": "sarvam-translate",
+  "sent": "ମୁଁ ତୁମ ପାଇଁ ଏହି ଚିତ୍ରଟି ଆଙ୍କିଛି।",
+  "seconds": 0.72,
+  "back": "I painted this for you.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "Did you sleep well?",
+  "setting": "current",
+  "sent": "क्या आप सो गए?",
+  "seconds": 0.59,
+  "back": "Did you fall asleep?",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "Did you sleep well?",
+  "setting": "formal",
+  "sent": "क्या आपको अच्छी नींद आई?",
+  "seconds": 0.68,
+  "back": "Raise your hand if you had a restful night’s sleep.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "Did you sleep well?",
+  "setting": "sarvam-translate",
+  "sent": "क्या तुम अच्छी तरह सोई?",
+  "seconds": 0.57,
+  "back": "Did you sleep well?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "My stomach hurts a little.",
+  "setting": "current",
+  "sent": "मेरा stomach थोड़ा hurt कर रहा है।",
+  "seconds": 0.6,
+  "back": "I'm so sore.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "My stomach hurts a little.",
+  "setting": "formal",
+  "sent": "मेरा पेट थोड़ा दर्द कर रहा है।",
+  "seconds": 0.78,
+  "back": "I've got a stomachache.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "My stomach hurts a little.",
+  "setting": "sarvam-translate",
+  "sent": "मेरे पेट में थोड़ी दर्द हो रही है।",
+  "seconds": 0.63,
+  "back": "I have a bit of a stomach ache.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "When are you coming home?",
+  "setting": "current",
+  "sent": "आप घर कब आ रहे हैं?",
+  "seconds": 2.81,
+  "back": "When are you coming home?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "When are you coming home?",
+  "setting": "formal",
+  "sent": "आप घर कब आ रहे हैं?",
+  "seconds": 0.64,
+  "back": "When are you coming home?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "When are you coming home?",
+  "setting": "sarvam-translate",
+  "sent": "तुम घर कब आ रही हो?",
+  "seconds": 0.65,
+  "back": "When are you coming home?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "I got good marks in school.",
+  "setting": "current",
+  "sent": "मुझे school में अच्छे marks मिले।",
+  "seconds": 0.6,
+  "back": "I scored really well in my school.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "I got good marks in school.",
+  "setting": "formal",
+  "sent": "मुझे विद्यालय में अच्छे अंक प्राप्त हुए।",
+  "seconds": 1.1,
+  "back": "I scored well in my school.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "I got good marks in school.",
+  "setting": "sarvam-translate",
+  "sent": "मुझे स्कूल में अच्छे अंक मिले।",
+  "seconds": 0.76,
+  "back": "I scored really well in my school.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "Is it raining there?",
+  "setting": "current",
+  "sent": "क्या वहाँ बारिश हो रही है?",
+  "seconds": 0.68,
+  "back": "Is it raining there?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "Is it raining there?",
+  "setting": "formal",
+  "sent": "क्या वहाँ वर्षा हो रही है?",
+  "seconds": 0.61,
+  "back": "Is it raining there?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "Is it raining there?",
+  "setting": "sarvam-translate",
+  "sent": "क्या वहाँ बारिश हो रही है?",
+  "seconds": 0.66,
+  "back": "Is it raining there?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "Please send me a photo of the garden.",
+  "setting": "current",
+  "sent": "Please मुझे garden की photo भेज दीजिए।",
+  "seconds": 0.62,
+  "back": "Please send me a picture of your garden.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "Please send me a photo of the garden.",
+  "setting": "formal",
+  "sent": "कृपया मुझे उद्यान की एक तस्वीर भेजें।",
+  "seconds": 0.72,
+  "back": "Please send me a picture of the park.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "Please send me a photo of the garden.",
+  "setting": "sarvam-translate",
+  "sent": "कृपया मुझे बगीचे की एक तस्वीर भेजें।",
+  "seconds": 0.66,
+  "back": "Please send me a picture of the garden.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "My father is at work.",
+  "setting": "current",
+  "sent": "मेरे father काम पर हैं।",
+  "seconds": 0.61,
+  "back": "My father is at work.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "My father is at work.",
+  "setting": "formal",
+  "sent": "मेरे पिताजी काम पर हैं।",
+  "seconds": 2.86,
+  "back": "My father is at work.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "My father is at work.",
+  "setting": "sarvam-translate",
+  "sent": "मेरी माँ काम पर है।",
+  "seconds": 0.58,
+  "back": "My mother is at work.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "Did your sister call you?",
+  "setting": "current",
+  "sent": "क्या आपकी sister ने आपको call किया था?",
+  "seconds": 0.6,
+  "back": "Did your sister call you?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "Did your sister call you?",
+  "setting": "formal",
+  "sent": "आपकी बहन ने आपको फ़ोन किया था?",
+  "seconds": 0.65,
+  "back": "Did your sister call you?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "Did your sister call you?",
+  "setting": "sarvam-translate",
+  "sent": "क्या तुम्हारी बहन ने तुम्हें फोन किया था?",
+  "seconds": 0.67,
+  "back": "Did your sister call you?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "I am learning to cook rice.",
+  "setting": "current",
+  "sent": "मैं rice बनाना सीख रही हूँ।",
+  "seconds": 0.6,
+  "back": "I'm trying to learn how to make rice.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "I am learning to cook rice.",
+  "setting": "formal",
+  "sent": "मैं चावल बनाना सीख रही हूँ।",
+  "seconds": 6.51,
+  "back": "I'm learning to cook rice.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "I am learning to cook rice.",
+  "setting": "sarvam-translate",
+  "sent": "मैं चावल बनाना सीख रही हूँ।",
+  "seconds": 0.62,
+  "back": "I'm learning to cook rice.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "Take care of your back.",
+  "setting": "current",
+  "sent": "अपनी back का ध्यान रखिए।",
+  "seconds": 0.7,
+  "back": "Drive safely sir.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "Take care of your back.",
+  "setting": "formal",
+  "sent": "अपनी पीठ का ध्यान रखें।",
+  "seconds": 1.11,
+  "back": "Drive safely.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "Take care of your back.",
+  "setting": "sarvam-translate",
+  "sent": "अपनी पीठ का ख्याल रखें।",
+  "seconds": 0.71,
+  "back": "Take care of your back.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "We will call again on Saturday.",
+  "setting": "current",
+  "sent": "हम Saturday को फिर से call करेंगे।",
+  "seconds": 6.52,
+  "back": "We will call you again on Saturday.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "We will call again on Saturday.",
+  "setting": "formal",
+  "sent": "हम शनिवार को पुनः फोन करेंगे।",
+  "seconds": 1.12,
+  "back": "We will call again on Saturday.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "We will call again on Saturday.",
+  "setting": "sarvam-translate",
+  "sent": "हम शनिवार को फिर से कॉल करेंगे।",
+  "seconds": 0.59,
+  "back": "We will call you again on Saturday.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "I made this drawing for you.",
+  "setting": "current",
+  "sent": "मैंने यह drawing आपके लिए बनाई है।",
+  "seconds": 1.17,
+  "back": "I made this drawing to show you.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "I made this drawing for you.",
+  "setting": "formal",
+  "sent": "मैंने यह चित्र आपके लिए बनाया है।",
+  "seconds": 0.71,
+  "back": "I made this picture for you.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "hi-IN",
+  "sentence": "I made this drawing for you.",
+  "setting": "sarvam-translate",
+  "sent": "मैंने यह चित्र तुम्हारे लिए बनाया है।",
+  "seconds": 0.66,
+  "back": "I made this picture for you.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "Did you sleep well?",
+  "setting": "current",
+  "sent": "ঘুম ভালো হয়েছে?",
+  "seconds": 0.65,
+  "back": "Did you sleep well?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "Did you sleep well?",
+  "setting": "formal",
+  "sent": "ভালো ঘুম হয়েছে তো?",
+  "seconds": 2.82,
+  "back": "Did you have a good sleep?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "Did you sleep well?",
+  "setting": "sarvam-translate",
+  "sent": "আপনার ঘুম কি ভালো হয়েছে?",
+  "seconds": 0.59,
+  "back": "Are you feeling better?",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "My stomach hurts a little.",
+  "setting": "current",
+  "sent": "আমার পেটটা একটু ব্যথা করছে।",
+  "seconds": 0.67,
+  "back": "I've got a stomachache.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "My stomach hurts a little.",
+  "setting": "formal",
+  "sent": "আমার পেটটা একটু খারাপ করছে।",
+  "seconds": 1.17,
+  "back": "I'm a little stomach upset.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "My stomach hurts a little.",
+  "setting": "sarvam-translate",
+  "sent": "আমার একটু পেট ব্যথা করছে।",
+  "seconds": 0.58,
+  "back": "I have a little stomachache.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "When are you coming home?",
+  "setting": "current",
+  "sent": "আপনি কখন বাড়ি আসছেন?",
+  "seconds": 5.9,
+  "back": "When are you coming home?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "When are you coming home?",
+  "setting": "formal",
+  "sent": "আপনি কখন বাড়ি আসছেন?",
+  "seconds": 1.2,
+  "back": "When are you coming home?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "When are you coming home?",
+  "setting": "sarvam-translate",
+  "sent": "তুমি কখন বাড়ি আসছো?",
+  "seconds": 0.65,
+  "back": "When are you coming home?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "I got good marks in school.",
+  "setting": "current",
+  "sent": "School-এ আমার marks ভালো ছিল।",
+  "seconds": 0.62,
+  "back": "I had some good marks in school.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "I got good marks in school.",
+  "setting": "formal",
+  "sent": "আমি বিদ্যালয়ে ভালো নম্বর পেয়েছিলাম।",
+  "seconds": 2.81,
+  "back": "I scored very well in my school.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "I got good marks in school.",
+  "setting": "sarvam-translate",
+  "sent": "আমি স্কুলে ভালো নম্বর পেয়েছি।",
+  "seconds": 0.74,
+  "back": "I got good marks in school.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "Is it raining there?",
+  "setting": "current",
+  "sent": "ওখানে কি বৃষ্টি হচ্ছে?",
+  "seconds": 1.16,
+  "back": "Is it raining there?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "Is it raining there?",
+  "setting": "formal",
+  "sent": "ওখানে কি বৃষ্টি হচ্ছে?",
+  "seconds": 1.12,
+  "back": "Is it raining there?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "Is it raining there?",
+  "setting": "sarvam-translate",
+  "sent": "ওখানে কি বৃষ্টি হচ্ছে?",
+  "seconds": 0.64,
+  "back": "Is it raining there?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "Please send me a photo of the garden.",
+  "setting": "current",
+  "sent": "Garden-এর একটা photo please send করুন।",
+  "seconds": 1.12,
+  "back": "Please send me a picture of your garden.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "Please send me a photo of the garden.",
+  "setting": "formal",
+  "sent": "আমাকে বাগানের একটি ছবি পাঠান।",
+  "seconds": 1.13,
+  "back": "Send me a picture of the garden.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "Please send me a photo of the garden.",
+  "setting": "sarvam-translate",
+  "sent": "অনুগ্রহ করে আমাকে বাগানটির একটি ছবি পাঠান।",
+  "seconds": 0.67,
+  "back": "Please send me a picture of the garden.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "My father is at work.",
+  "setting": "current",
+  "sent": "বাবা কাজে আছেন।",
+  "seconds": 14.78,
+  "back": "Father is at work.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "My father is at work.",
+  "setting": "formal",
+  "sent": "আমার বাবা কর্মস্থলে আছেন।",
+  "seconds": 1.19,
+  "back": "My father is at work.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "My father is at work.",
+  "setting": "sarvam-translate",
+  "sent": "আমার বাবা কাজে আছেন।",
+  "seconds": 0.64,
+  "back": "My father is at work.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "Did your sister call you?",
+  "setting": "current",
+  "sent": "আপনার বোন কি আপনাকে call করেছিলেন?",
+  "seconds": 1.18,
+  "back": "Did your sister call you?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "Did your sister call you?",
+  "setting": "formal",
+  "sent": "আপনার বোন কি আপনাকে ফোন করেছিলেন?",
+  "seconds": 0.65,
+  "back": "Did your sister call you?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "Did your sister call you?",
+  "setting": "sarvam-translate",
+  "sent": "তোমার বোন কি তোমাকে ফোন করেছিল?",
+  "seconds": 0.66,
+  "back": "Did your sister call you?",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "I am learning to cook rice.",
+  "setting": "current",
+  "sent": "আমি rice রান্না করতে শিখছি।",
+  "seconds": 0.63,
+  "back": "I'm learning to cook rice.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "I am learning to cook rice.",
+  "setting": "formal",
+  "sent": "আমি ভাত রান্না করতে শিখছি।",
+  "seconds": 0.69,
+  "back": "I'm learning to cook rice.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "I am learning to cook rice.",
+  "setting": "sarvam-translate",
+  "sent": "আমি ভাত রান্না করা শিখছি।",
+  "seconds": 0.68,
+  "back": "I'm learning to cook rice.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "Take care of your back.",
+  "setting": "current",
+  "sent": "আপনার back-এর যত্ন নেবেন।",
+  "seconds": 0.61,
+  "back": "Take care of your back.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "Take care of your back.",
+  "setting": "formal",
+  "sent": "আপনার পিঠের যত্ন নিন।",
+  "seconds": 0.62,
+  "back": "Take care of your back.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "Take care of your back.",
+  "setting": "sarvam-translate",
+  "sent": "নিজের পিঠের যত্ন নিন।",
+  "seconds": 0.6,
+  "back": "Take care of your back.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "We will call again on Saturday.",
+  "setting": "current",
+  "sent": "আমরা Saturday আবার call করবো।",
+  "seconds": 0.61,
+  "back": "We will call you back on Saturday.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "We will call again on Saturday.",
+  "setting": "formal",
+  "sent": "আমরা শনিবার পুনরায় ফোন করব।",
+  "seconds": 1.1,
+  "back": "We will call again on Saturday.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "We will call again on Saturday.",
+  "setting": "sarvam-translate",
+  "sent": "আমরা আবার শনিবার ফোন করব।",
+  "seconds": 0.66,
+  "back": "We will call again on Saturday.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "I made this drawing for you.",
+  "setting": "current",
+  "sent": "আমি আপনার জন্য এই drawing-টা বানিয়েছি।",
+  "seconds": 1.18,
+  "back": "I made this drawing to help you.",
+  "kept": false
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "I made this drawing for you.",
+  "setting": "formal",
+  "sent": "আমি আপনার জন্য এই অঙ্কনটি তৈরি করেছি।",
+  "seconds": 2.96,
+  "back": "I made this drawing for you.",
+  "kept": true
+ },
+ {
+  "group": "new",
+  "lang": "bn-IN",
+  "sentence": "I made this drawing for you.",
+  "setting": "sarvam-translate",
+  "sent": "আমি তোমার জন্য এই ছবিটা এঁকেছি।",
+  "seconds": 0.96,
+  "back": "I painted this for you.",
+  "kept": true
+ }
+]

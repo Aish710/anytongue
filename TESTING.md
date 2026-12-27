@@ -1,10 +1,11 @@
 # Testing
 
-139 automated tests. They run offline: a stand-in replaces Sarvam, so no key or credit is needed.
+145 automated tests. They run offline: a stand-in replaces Sarvam, so no key or credit is needed.
 
 | Layer | File | Tests | What it covers |
 |---|---|---|---|
 | Unit | `tests/test_units.py` | 5 | Translation rules, memory limits, voice storage |
+| Careful translation | `tests/test_careful.py` | 6 | Retrying a changed meaning, untranslated English, time limit |
 | Server | `tests/test_call.py` | 20 | Delivery, retries, all language pairs, access control, meaning check |
 | Robustness | `tests/test_robustness.py` | 9 | Odd input and replies, many requests at once, browser protections |
 | Resilience | `tests/test_resilience.py` | 5 | Retrying a busy service, without ever saving a voice twice |
@@ -63,6 +64,7 @@ Each of these had a test that failed before the fix.
 32. Two devices in one room sent the same sentence back and forth without end (found in a real call).
 33. Declining could be lost if an old request was still waiting.
 34. Reloading during playback left the other microphone paused.
+35. A sentence could be spoken to the listener still in English, and the meaning check passed it.
 
 ## Hardening
 Automatic retry for a busy service or dropped connection, a lock around saved voices, and security headers on every call page (content policy, no framing, no referrer, no caching).

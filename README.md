@@ -10,7 +10,7 @@ I speak English, my grandma speaks Odia, and talking to each other is hard.
 |---|---|
 | **Just a link** | The other person taps one green button. No app, no account. |
 | **No tapping to talk** | A short pause sends the phrase. |
-| **Checked meaning** | Each phrase is translated back and compared. You're warned if it seems to have changed. |
+| **Checked meaning** | Each phrase is translated back and compared. From English, a changed meaning triggers another translation setting before anything is spoken; if none passes, you're warned. `CAREFUL=0` turns this off for speed. |
 | **Keeps you talking** | One button suggests a question about family, food or memories. |
 | **Teaches you** | Phrases they really said become flashcards you can hear and practise. |
 
@@ -33,7 +33,7 @@ Python (Flask), plain JavaScript, streamed audio, long polling, Cloudflare Tunne
 - Retries for up to 90 seconds on a weak network, without delivering a phrase twice.
 - A stalled sound or an interrupted microphone recovers by itself.
 - A brief service failure is retried automatically.
-- 139 automated tests, from single functions to two browsers on a call. See [TESTING.md](TESTING.md).
+- 145 automated tests, from single functions to two browsers on a call. See [TESTING.md](TESTING.md).
 
 ## Run it (macOS)
 1. Install Python 3 and `cloudflared`.
