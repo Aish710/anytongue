@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>AnyTongue</title>
+<style>
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{margin:0;min-height:100dvh;background:#0b141a;color:#fff;font-family:system-ui,sans-serif;text-align:center;
+       display:flex;flex-direction:column;align-items:center;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom))}
+  button,select{font:inherit;cursor:pointer}
+  h1{margin:.8rem 0 .2rem;font-size:1.8rem}
+  #status{margin:.2rem 0;color:#aebac1}
+  #status.bad{background:#ffd27a;color:#111;border-radius:12px;padding:.6rem 1rem;font-weight:600}
+  #timer{color:#aebac1;margin:0;min-height:1.2em}
+  #avatar{width:7rem;height:7rem;flex:none;border-radius:50%;background:#2a3942;font-size:3.6rem;display:flex;align-items:center;justify-content:center;margin:.8rem}
+  #text{font-size:1.9rem;line-height:1.4;margin:.5rem 0;max-width:32rem}
+  small,#heard{color:#8696a0}
+  .pill{border:0;border-radius:999px;background:#202c33;color:#fff;padding:.7rem 1.2rem;margin:.3rem}
+  .pill.chosen{background:#fff;color:#111}
+  #langs{display:flex;justify-content:center;align-items:center}
+  #langs .pill{padding:.6rem .8rem;margin:.2rem}
+  #other{width:5.2rem}
+  #check{margin:.3rem 0;max-width:30rem;font-size:.95rem}
+  #bar{position:sticky;bottom:0;background:#0b141a;align-self:stretch;margin-top:auto;display:flex;gap:1.4rem;justify-content:center;padding-top:1rem}
+  .round{display:flex;flex-direction:column;align-items:center;gap:.4rem;background:none;border:0;color:#fff;padding:0;font-size:.95rem;min-width:5rem}
+  .round b{width:4.6rem;height:4.6rem;border-radius:50%;background:#202c33;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:400}
+  .round.active b{background:#fff}
+  #join b{background:#25d366;width:5.6rem;height:5.6rem;font-size:2.4rem}
+  #join.on b{background:#ea0038}
+  #avatar.ringing{animation:pulse 1.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 #25d366aa}100%{box-shadow:0 0 0 2rem #25d36600}}
+  a.pill{display:inline-block;text-decoration:none}
+  #panel{background:#111b21;border-radius:18px;padding:1rem;margin:.8rem 0;width:100%;max-width:26rem}
+</style>
+<h1 id="who">AnyTongue</h1>
+<p id="status" role="status"></p>
+<p id="timer"></p>
+<div id="avatar">👵</div>
+<div id="langs">
+  <button class="pill" data-lang="en-IN">English</button>
+  <button class="pill" data-lang="od-IN">ଓଡ଼ିଆ</button>
+  <button class="pill" data-lang="hi-IN">हिन्दी</button>
+  <select id="other" class="pill" aria-label="More languages">
+    <option value="">More</option>
+    <option value="bn-IN">বাংলা</option><option value="ta-IN">தமிழ்</option><option value="te-IN">తెలుగు</option>
+    <option value="mr-IN">मराठी</option><option value="gu-IN">ગુજરાતી</option><option value="kn-IN">ಕನ್ನಡ</option>
+    <option value="ml-IN">മലയാളം</option><option value="pa-IN">ਪੰਜਾਬੀ</option>
+  </select>
+</div>
+<a id="invite" class="pill" target="_blank" rel="noreferrer" hidden>Send the link on WhatsApp</a>
+<a id="learn" class="pill" hidden>📖 Words from your calls</a>
+<p id="text"></p>
+<button id="replay" class="pill" hidden>🔊</button>
+<button id="idea" class="pill" hidden>💡 Help me keep talking</button>
+<p id="suggestion"></p>
+<button id="ask" class="pill chosen" hidden>Ask this</button>
+<button id="dismiss" class="pill" hidden aria-label="Dismiss suggestion">✕</button>
+<p><small id="heard"></small></p>
+<p id="check" role="status"></p>
+<div id="panel" hidden>
+  <p><label><input type="checkbox" id="auto" checked> Keep listening (no tapping)</label></p>
+  <div id="voices" hidden>
+    <label>Who's speaking? <select id="speaker" class="pill"></select></label><br>
+    <button id="add" class="pill">Add a voice</button>
+    <button id="remove" class="pill">Delete this voice</button>
+  </div>
+</div>
+<p><small id="notice"></small></p>
+<div id="bar">
+  <button id="more" class="round" hidden><b>⋯</b><span>More</span></button>
+  <button id="mute" class="round" hidden><b>🎤</b><span></span></button>
+  <button id="route" class="round" hidden><b>🔊</b><span></span></button>
+  <button id="join" class="round"><b>📞</b><span></span></button>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const VOICE = 0.02;   // loudness that counts as speech: raise it in a noisy place
+const PAUSE = 500;    // milliseconds of quiet that ends a phrase, which is then translated
+const STALL = 10000;  // milliseconds without any progress before a sound is tried again
+const base = location.pathname.replace(/\/$/, "");
+const setup = new URLSearchParams(location.search).has("setup");   // lets you record her voice on her phone
+let lang = "en-IN";
+const player = new Audio();   // one player, unlocked by the Join tap (phones require this)
+
+let role, stream, analyser, ticker, recorder, lock;
+let live = false, heard = false, loudSince = 0, lastVoice = 0, startedAt = 0, playing = false, muted = false, recording = false;
+let session = 0, sending = Promise.resolve(), speaking = Promise.resolve(), ideaId = "";
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const limit = () => AbortSignal.timeout(30000);
+const WORDS = {
+  "en-IN": { idea: "💡 Help me keep talking", unclear: "⚠️ That may have come out wrong. Say it again more simply.", ask: "Ask this", incoming: "{name} is waiting for you", ringing: "Ringing...", join: "Call", answer: "Answer", end: "End", mic: "Mute", micOff: "Unmute", talk: "Tap to talk", listening: "Speak now",
+          speaker: "Speaker", ready: "Tap the green button to call", wait: "Waiting for {name}...", on: "Connected",
+          again: "Reconnecting...", weak: "Weak connection, trying again...", lost: "That didn't get through. Please say it again.", failed: "The call didn't start. Tap to try again.",
+          allow: "Please allow the microphone, then tap again.", ended: "Call ended", none: "No call yet. Please wait.",
+          notice: "Use earphones if you can. What you say is sent to Sarvam AI to be translated." },
+  "od-IN": { idea: "💡 କ'ଣ ପଚାରିବି?", unclear: "⚠️ କଥା ଠିକ୍ ଭାବେ ପହଞ୍ଚି ନ ଥାଇପାରେ। ପୁଣି ସରଳ ଭାବରେ କହନ୍ତୁ।", ask: "ଏହା ପଚାରନ୍ତୁ", incoming: "କଲ୍ ଆସୁଛି...", ringing: "ରିଙ୍ଗ ହେଉଛି...", join: "କଲ୍ କରନ୍ତୁ", answer: "କଲ୍ ଧରନ୍ତୁ", end: "କାଟନ୍ତୁ", mic: "ମାଇକ୍ ବନ୍ଦ କରନ୍ତୁ", micOff: "ମାଇକ୍ ଚାଲୁ କରନ୍ତୁ", talk: "କହିବାକୁ ଦବାନ୍ତୁ", listening: "ଏବେ କହନ୍ତୁ",
+          speaker: "ସ୍ପିକର", ready: "ସବୁଜ ବଟନ୍ ଦବାନ୍ତୁ", wait: "ଅପେକ୍ଷା କରନ୍ତୁ...", on: "ସଂଯୋଗ ହୋଇଛି",
+          again: "ପୁଣି ସଂଯୋଗ ହେଉଛି...", weak: "ନେଟୱର୍କ ଦୁର୍ବଳ ଅଛି...", lost: "ଦୟାକରି ପୁଣି କହନ୍ତୁ।", failed: "କଲ୍ ଆରମ୍ଭ ହେଲା ନାହିଁ। ପୁଣି ଦବାନ୍ତୁ।",
+          allow: "ମାଇକ୍ ଅନୁମତି ଦିଅନ୍ତୁ, ତା'ପରେ ପୁଣି ଦବାନ୍ତୁ।", ended: "କଲ୍ ସରିଲା", none: "ଏବେ କୌଣସି କଲ୍ ନାହିଁ। ଅପେକ୍ଷା କରନ୍ତୁ।",
+          notice: "ଆପଣଙ୍କ କଥା ଅନୁବାଦ ପାଇଁ Sarvam AI କୁ ପଠାଯାଏ।" },
+  "hi-IN": { idea: "💡 क्या पूछूँ?", unclear: "⚠️ शायद बात ठीक से नहीं पहुँची। आसान शब्दों में फिर बोलिए।", ask: "यह पूछें", incoming: "कॉल आ रही है...", ringing: "घंटी जा रही है...", join: "कॉल करें", answer: "कॉल उठाएँ", end: "काटें", mic: "माइक बंद करें", micOff: "माइक चालू करें", talk: "बोलने के लिए दबाएँ", listening: "अब बोलिए",
+          speaker: "स्पीकर", ready: "हरा बटन दबाएँ", wait: "इंतज़ार करें...", on: "जुड़ गया",
+          again: "फिर से जुड़ रहा है...", weak: "नेटवर्क कमज़ोर है...", lost: "कृपया फिर से बोलिए।", failed: "कॉल शुरू नहीं हुई। फिर से दबाएँ।",
+          allow: "माइक की अनुमति दें, फिर दोबारा दबाएँ।", ended: "कॉल खत्म", none: "अभी कोई कॉल नहीं है। इंतज़ार करें।",
+          notice: "आपकी बात अनुवाद के लिए Sarvam AI को भेजी जाती है।" }
+};
+let otherName = "";
+const word = key => (WORDS[lang] || WORDS["en-IN"])[key].replace("{name}", otherName);
+let statusKey = "ready";
+const say = text => {   // a key from WORDS, or a plain message
+  statusKey = text;
+  $("status").textContent = WORDS["en-IN"][text] ? word(text) : text;
+  $("status").classList.toggle("bad", text === "again" || text === "weak");
+};
+function draw() {
+  $("who").textContent = otherName;
+  $("avatar").textContent = [...otherName][0] || "";
+  $("join").lastElementChild.textContent = word(live ? "end" : ringing ? "answer" : "join");
+  $("join").classList.toggle("on", live);
+  const auto = $("auto").checked;
+  $("mute").lastElementChild.textContent = auto ? word(muted ? "micOff" : "mic") : word(muted ? "talk" : "listening");
+  $("mute").firstElementChild.textContent = muted ? "🔇" : "🎤";
+  $("mute").classList.toggle("active", muted);
+  $("route").lastElementChild.textContent = word("speaker");
+  $("route").classList.toggle("active", loudspeaker);
+  $("notice").textContent = word("notice");
+  $("idea").textContent = word("idea");
+  $("ask").textContent = word("ask");
+  document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("chosen", b.dataset.lang === lang));
+  $("other").value = WORDS[lang] ? "" : lang;
+  $("other").classList.toggle("chosen", !WORDS[lang]);
+  say(statusKey);
+}
+function useLang(next) { if (next && next !== lang) { lang = next; draw(); } }
+let wanted = "";   // the language picked on this phone, which wins over an older answer from the server
+function serverLang(next) {
+  if (wanted && next !== wanted) return void fetch(base + "/lang?lang=" + wanted, { method: "POST" }).catch(() => {});
+  useLang(next);
+}
+async function pickLang(next) {
+  wanted = next;
+  useLang(next);
+  await fetch(base + "/lang?lang=" + lang, { method: "POST" }).catch(() => say("again"));
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => pickLang(b.dataset.lang));
+$("other").onchange = () => { if ($("other").value) pickLang($("other").value); };
+$("more").onclick = () => $("panel").hidden = !$("panel").hidden;
+let clock;
+function startTimer() {
+  const from = Date.now();
+  clock = setInterval(() => {
+    const t = Math.floor((Date.now() - from) / 1000);
+    $("timer").textContent = Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+  }, 1000);
+}
+window.addEventListener("offline", () => { if (live) say("again"); });
+
+// Speaker / earpiece. Phones differ, so the button only appears if this one offers a choice.
+let ctx, source, route = null, loudspeaker = true;
+
+async function findRoute() {
+  const all = await navigator.mediaDevices.enumerateDevices();
+  const find = (kind, name) => all.find(d => d.kind === kind && name.test(d.label));
+  const receiver = find("audiooutput", /receiver|earpiece/i);       // iPhone
+  if (receiver && player.setSinkId) return on => player.setSinkId(on ? "" : receiver.deviceId);
+  const ear = find("audioinput", /earpiece/i), loud = find("audioinput", /speakerphone/i);   // Android
+  if (ear && loud) return async on => {
+    const next = await navigator.mediaDevices.getUserMedia({
+      audio: { deviceId: { exact: (on ? loud : ear).deviceId }, echoCancellation: true, noiseSuppression: true } });
+    const old = stream;
+    stream = next;
+    source.disconnect();
+    source = ctx.createMediaStreamSource(stream);
+    source.connect(analyser);
+    cut(false);                      // start recording from the new microphone
+    old.getTracks().forEach(t => t.stop());
+  };
+  return null;
+}
+
+function silence() {   // a tiny silent sound
+  const b = new Uint8Array(844), v = new DataView(b.buffer);
+  const put = (at, s) => [...s].forEach((c, i) => b[at + i] = c.charCodeAt(0));
+  put(0, "RIFF"); v.setUint32(4, 836, true); put(8, "WAVEfmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+  put(36, "data"); v.setUint32(40, 800, true); b.fill(128, 44);
+  return URL.createObjectURL(new Blob([b], { type: "audio/wav" }));
+}
+
+function newSegment() {
+  if (!stream.getTracks().some(t => t.readyState === "live")) return;   // recover() starts again
+  stream.getTracks().forEach(t => t.onended = recover);
+  const parts = [], rec = new MediaRecorder(stream, { audioBitsPerSecond: 24000 });   // small uploads
+  rec.ondataavailable = e => parts.push(e.data);
+  rec.onstop = () => { if (rec.keep) send(new Blob(parts, { type: rec.mimeType })); };
+  rec.start();
+  recorder = rec;
+  heard = false; loudSince = 0; startedAt = Date.now();
+}
+
+async function recover() {
+  if (!live) return;
+  ctx.resume();
+  if (stream.getTracks().every(t => t.readyState === "live")) return;
+  try {
+    const next = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    if (!live) return next.getTracks().forEach(t => t.stop());
+    stream = next;
+    source.disconnect();
+    source = ctx.createMediaStreamSource(stream);
+    source.connect(analyser);
+    cut(false);
+  } catch (e) { say("allow"); }
+}
+
+function cut(keep) {
+  recorder.keep = keep;
+  if (recorder.state !== "inactive") recorder.stop();
+  if (live) newSegment();
+}
+
+function tick() {
+  if (playing || muted || recording) return;   // don't translate our own playback, or anything while muted
+  const data = new Float32Array(analyser.fftSize);
+  analyser.getFloatTimeDomainData(data);
+  const level = Math.sqrt(data.reduce((t, x) => t + x * x, 0) / data.length);
+  const now = Date.now();
+  if (level > VOICE) {
+    loudSince = loudSince || now;
+    lastVoice = now;
+    if (now - loudSince >= 250) heard = true;   // a click or bump is shorter than this
+  } else loudSince = 0;
+  if (heard && (now - lastVoice > PAUSE || now - startedAt > 25000)) {
+    cut(true);
+    if (!$("auto").checked) setMuted(true);   // one tap, one sentence
+  }
+  else if (!heard && now - startedAt > 8000) cut(false);
+}
+
+const KEEP_TRYING = 90000;   // how long one sentence waits for the network
+const untilOnline = ms => new Promise(done => {
+  const go = () => { window.removeEventListener("online", go); done(); };
+  window.addEventListener("online", go);
+  setTimeout(go, ms);
+});
+
+function send(blob) {   // one at a time, so sentences arrive in order
+  const form = new FormData();
+  form.append("who", role);
+  form.append("lang", lang);
+  form.append("mine", "no");
+  form.append("speaker", $("speaker").value);
+  form.append("audio", blob, blob.type.includes("mp4") ? "clip.mp4" : "clip.webm");
+  form.append("phrase", Date.now() + "-" + Math.random().toString(36).slice(2));
+  sending = sending.then(async () => {
+    const from = Date.now();
+    for (let attempt = 1; Date.now() - from < KEEP_TRYING; attempt++) {
+      try {
+        const res = await fetch(base + "/say", { method: "POST", body: form, signal: AbortSignal.timeout(45000) });
+        if (res.ok) {
+          const data = await res.json();
+          $("heard").textContent = "Your mic heard: " + data.heard;
+          checkMeaning(data.check);   // not awaited: the next sentence mustn't wait for it
+          return;
+        }
+        if (res.status === 422) return;
+        if (res.status >= 400 && res.status < 500 && res.status !== 409 && res.status !== 429)
+          return say("lost");   // refused: sending the same thing again can't help
+      } catch (e) { /* network dropped: try again */ }
+      say("weak");
+      await untilOnline(Math.min(attempt * 1500, 6000));
+    }
+    say("lost");
+  }).catch(() => say("Connection problem. Please say it again."));
+}
+
+let checks = 0;
+async function checkMeaning(id) {
+  const mine = ++checks;
+  $("check").textContent = "";
+  if (!id) return;
+  try {
+    const res = await fetch(base + "/check/" + id, { method: "POST", signal: limit() });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (mine !== checks || !live) return;   // a newer sentence has been said since
+    if (data.same === false) $("check").textContent = word("unclear");
+    else if (role === "me" && data.same) $("check").textContent = "✓ Meaning checked";
+    if (role === "me") $("check").textContent += " (came back as: " + data.back + ")";
+  } catch (e) { /* the check is optional */ }
+}
+
+function play(message) {   // one thing at a time
+  speaking = speaking.then(() => playNow(message)).catch(() => {});
+  return speaking;
+}
+
+async function playNow(message) {
+  const asked = Date.now();
+  while (live && heard && Date.now() - asked < 3000) await wait(100);   // wait briefly, but noise mustn't block the sound
+  if (!live) return;
+  if (heard) cut(true);   // still talking: send what was said so far instead of losing it
+  playing = true;
+  try {
+    for (let attempt = 1; attempt <= 3 && live; attempt++) {
+      const ok = await new Promise(finish => {
+        let at = 0, moved = Date.now();   // give up on sound that has stopped arriving
+        const watch = setInterval(() => {
+          if (player.currentTime !== at) { at = player.currentTime; moved = Date.now(); }
+          else if (Date.now() - moved > STALL) done(false);
+        }, 500);
+        const done = result => { clearInterval(watch); finish(result); };
+        player.onended = () => done(true);
+        player.onerror = () => done(false);
+        player.onpause = () => { if (!live) done(true); };   // only when the call is ended
+        player.src = base + "/audio/" + message.id;
+        player.play().catch(() => done(false));
+      });
+      $("replay").hidden = false;   // tap to hear it (again)
+      $("replay").onclick = () => play(message);
+      $("replay").classList.toggle("chosen", !ok);
+      if (ok) break;
+      await wait(1500);   // weak network: try the sound again (the text is already on screen)
+    }
+  } finally {
+    playing = false;
+    if (live) cut(false);
+  }
+}
+
+function refused(status) {
+  if (live) hangUp();   // stop using the microphone
+  say(status === 403 ? "This link is already in use on another device." : "This link has expired. Ask for a new one.");
+}
+
+async function listen(mine, after) {
+  let here = -1, met = false;
+  while (live && mine === session) {
+    try {
+      const res = await fetch(base + "/next?after=" + after + "&here=" + here, { signal: AbortSignal.timeout(30000) });
+      if (res.status === 404 || res.status === 403) return refused(res.status);
+      const data = await res.json();
+      if (!live || mine !== session) return;
+      serverLang(data.lang);
+      here = data.other_here ? 1 : 0;
+      if (data.other_here && !clock) startTimer();
+      met = met || data.other_here;
+      say(data.other_here ? "on" : met ? "wait" : "ringing");
+      for (const message of data.messages) {
+        $("text").textContent = message.text;
+        $("avatar").hidden = true;
+        await play(message);
+      }
+      after = data.latest;
+    } catch (e) {
+      say("again");
+      await wait(2000);
+    }
+  }
+}
+
+async function keepAwake() {
+  try { lock = await navigator.wakeLock.request("screen"); } catch (e) { /* not supported */ }
+}
+document.addEventListener("visibilitychange", () => {
+  if (live && document.visibilityState === "visible") { keepAwake(); recover(); }
+});
+
+$("idea").onclick = async () => {
+  $("idea").disabled = true;
+  $("suggestion").textContent = "Thinking...";
+  const mine = session;
+  try {
+    const res = await fetch(base + "/idea", { method: "POST", signal: limit() });
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    if (!live || mine !== session) return void ($("idea").disabled = false);
+    ideaId = data.id;
+    $("suggestion").textContent = data.text;
+    $("ask").hidden = $("dismiss").hidden = false;
+    play(data);
+  } catch (e) {
+    if (live && mine === session) $("suggestion").textContent = "Couldn't get an idea. Try again.";
+  }
+  $("idea").disabled = false;
+};
+
+$("dismiss").onclick = () => {
+  $("suggestion").textContent = "";
+  $("ask").hidden = $("dismiss").hidden = true;
+};
+
+$("ask").onclick = async () => {
+  $("ask").hidden = $("dismiss").hidden = true;
+  const res = await fetch(base + "/ask/" + ideaId + "?lang=" + lang + "&speaker=" + encodeURIComponent($("speaker").value), { method: "POST", signal: limit() }).catch(() => null);
+  $("suggestion").textContent = res && res.ok ? "Sent." : "Couldn't send it. Try again.";
+  if (!res || !res.ok) $("ask").hidden = false;
+};
+
+function setMuted(value) {
+  muted = value;
+  draw();
+}
+$("mute").onclick = () => {
+  setMuted(!muted);
+  if (live) cut(false);   // throw away whatever was half recorded
+};
+$("auto").onchange = () => {
+  setMuted(!$("auto").checked);
+  if (live) cut(false);
+};
+
+function showVoices(names, chosen) {
+  const list = $("speaker");
+  list.textContent = "";
+  for (const name of names) list.add(new Option(name, name));
+  list.add(new Option("Standard voice", ""));
+  list.value = chosen !== undefined ? chosen : (names[0] || "");
+  $("remove").hidden = !list.value;
+}
+$("speaker").onchange = () => {
+  $("remove").hidden = !$("speaker").value;
+  if (live) cut(false);
+};
+
+$("add").onclick = async () => {
+  const name = (prompt("Whose voice is this? Type their name. They must be the one reading.") || "").trim();
+  if (!name) return;
+  if (!confirm(name + ": your voice will be sent to Sarvam AI and saved there so the app can copy it. Do you agree?")) return;
+  recording = true;
+  cut(false);
+  const parts = [], rec = new MediaRecorder(stream);
+  rec.ondataavailable = e => parts.push(e.data);
+  rec.start();
+  const mine = session, over = () => !live || mine !== session;   // the call was ended meanwhile
+  for (let s = 13; s > 0 && !over(); s--) { say("Recording " + name + "... talk about your day. " + s); await wait(1000); }
+  if (over()) return void (recording = false);
+  await new Promise(done => { rec.onstop = done; rec.stop(); });
+  say("Saving the voice...");
+  const blob = new Blob(parts, { type: rec.mimeType }), form = new FormData();
+  form.append("name", name);
+  form.append("lang", lang);
+  form.append("audio", blob, blob.type.includes("mp4") ? "voice.mp4" : "voice.webm");
+  try {
+    const res = await fetch(base + "/voices", { method: "POST", body: form });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    showVoices(data.names, name);
+    say("Voice saved.");
+  } catch (e) {
+    say(e.message);
+  }
+  recording = false;
+  if (live) cut(false);
+};
+
+$("remove").onclick = async () => {
+  const name = $("speaker").value;
+  if (!name || !confirm("Delete the voice for " + name + "?")) return;
+  try {
+    const res = await fetch(base + "/voices/" + encodeURIComponent(name), { method: "DELETE" });
+    const data = await res.json();
+    if (res.ok) showVoices(data.names); else say(data.error);
+  } catch (e) {
+    say("Couldn't delete the voice. Try again.");
+  }
+};
+
+function hangUp() {
+  live = false;
+  $("voices").hidden = true;
+  $("route").hidden = true;
+  clearInterval(clock);
+  clock = null;
+  $("replay").hidden = true;
+  fetch(base + "/leave", { method: "POST" }).catch(() => {});
+  $("timer").textContent = $("text").textContent = $("suggestion").textContent = $("heard").textContent = $("check").textContent = "";
+  $("avatar").hidden = false;
+  $("learn").hidden = !(role === "me" || setup);
+  $("mute").hidden = $("idea").hidden = $("ask").hidden = $("dismiss").hidden = $("more").hidden = $("panel").hidden = true;
+  clearInterval(ticker);
+  cut(false);
+  player.pause();
+  stream.getTracks().forEach(t => t.stop());
+  if (lock) lock.release();
+  say("ended");
+  draw();
+  $("invite").hidden = !$("invite").getAttribute("href");
+}
+
+$("join").onclick = async () => {
+  if (live) return hangUp();
+  ctx = new AudioContext();
+  ctx.resume();
+  player.src = silence();
+  player.play().catch(() => {});
+  $("join").disabled = true;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    const info = await (await fetch(base + "/info")).json();
+    role = info.role;
+    otherName = info.other;
+    serverLang(info.lang);
+    analyser = ctx.createAnalyser();
+    source = ctx.createMediaStreamSource(stream);
+    source.connect(analyser);
+    live = true;
+    newSegment();
+    ticker = setInterval(tick, 50);
+    keepAwake();
+    if (navigator.audioSession) navigator.audioSession.type = "play-and-record";   // iPhone: treat it like a call
+    route = await findRoute().catch(() => null);
+    loudspeaker = true;
+        $("route").hidden = !route;
+    $("mute").hidden = false;
+    const voices = await fetch(base + "/voices");
+    if (!voices.ok) {
+      $("join").disabled = false;
+      return refused(voices.status);
+    }
+    showVoices((await voices.json()).names);
+    $("voices").hidden = false;
+    setMuted(!$("auto").checked);
+    $("idea").hidden = role !== "me";
+    $("more").hidden = role !== "me" && !setup;   // her screen stays simple
+    say("ringing");
+    stopRinging();
+    $("invite").hidden = $("learn").hidden = true;
+    draw();
+    listen(++session, info.latest);
+  } catch (e) {
+    if (live) hangUp(); else if (stream) stream.getTracks().forEach(t => t.stop());
+    say(e.name === "NotAllowedError" ? "allow" : "failed");
+  }
+  $("join").disabled = false;
+};
+
+// Incoming call: check every 2 seconds while not on the call.
+// Browsers only allow sound after the screen has been touched once, so the picture pulses too.
+let ringCtx = null, ringing = false;
+function beep() {
+  if (!ringCtx || ringCtx.state !== "running") return;
+  for (const at of [0, 0.5]) {
+    const tone = ringCtx.createOscillator(), loud = ringCtx.createGain();
+    tone.frequency.value = 480;
+    loud.gain.value = 0.15;
+    tone.connect(loud).connect(ringCtx.destination);
+    tone.start(ringCtx.currentTime + at);
+    tone.stop(ringCtx.currentTime + at + 0.35);
+  }
+}
+document.addEventListener("pointerdown", () => { ringCtx = ringCtx || new AudioContext(); ringCtx.resume(); });
+function stopRinging() {
+  ringing = false;
+  $("avatar").classList.remove("ringing");
+}
+async function checkRing() {
+  if (live || !role) return;
+  try {
+    const data = await (await fetch(base + "/ring")).json();
+    if (live) return;
+    serverLang(data.lang);
+    if (data.calling) {
+      ringing = true;
+      $("avatar").classList.add("ringing");
+      statusKey = "incoming";
+      draw();
+      beep();
+      if (navigator.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate(400);
+    } else if (ringing) {
+      stopRinging();
+      statusKey = "ready";
+      draw();
+    }
+  } catch (e) { /* offline: try again shortly */ }
+}
+setInterval(checkRing, 2000);
+
+// Show the right words before the call starts
+fetch(base + "/info").then(r => r.json()).then(info => {
+  role = info.role;
+  lang = info.lang;
+  otherName = info.other;
+  draw();
+  $("learn").href = base + "/learn";
+  $("learn").hidden = !(role === "me" || setup);
+  if (info.her_link) {
+    $("invite").textContent = "Send " + otherName + " the link on WhatsApp";
+    $("invite").href = "https://wa.me/?text=" + encodeURIComponent((info.other_lang === "od-IN" ? "ମୁଁ କଲ୍ କରୁଛି ❤️ " : "I'm calling you ❤️ ") + info.her_link);
+    $("invite").hidden = false;
+  }
+  checkRing();
+})
+  .catch(() => say("This link has expired. Ask for a new one."));
+</script>
+</html>

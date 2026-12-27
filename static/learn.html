@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AnyTongue words</title>
+<style>
+  body{margin:0 auto;max-width:30rem;padding:1rem;background:#0b141a;color:#fff;font-family:system-ui,sans-serif}
+  a{color:#8fd3ff}
+  button{font:inherit;border:0;border-radius:999px;background:#2a3942;color:#fff;padding:.6rem 1rem;margin:.2rem;cursor:pointer}
+  article{background:#111b21;border-radius:16px;padding:1rem;margin:.8rem 0}
+  .said{font-size:1.6rem;margin:0}
+  .soft{color:#8696a0;margin:.3rem 0}
+</style>
+<a id="back">← Back to the call</a>
+<h1>Words from your calls</h1>
+<p class="soft">Things the other person really said. Only text you save is kept, on the computer running the call. Ask them before saving.</p>
+<p id="status" role="status"></p>
+<h2 id="progress">Saved</h2>
+<div id="saved"></div>
+<h2>Heard recently</h2>
+<div id="recent"></div>
+<script>
+const $ = id => document.getElementById(id);
+const base = location.pathname.replace(/\/learn\/?$/, "");
+const player = new Audio();
+$("back").href = base;
+
+function add(parent, tag, text, cls) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if (cls) el.className = cls;
+  parent.append(el);
+  return el;
+}
+
+function button(parent, label, action) {
+  const b = add(parent, "button", label);
+  b.onclick = async () => {
+    b.disabled = true;
+    try { await action(b); } catch (e) { $("status").textContent = "That didn't work. Please try again."; }
+    b.disabled = false;
+  };
+  return b;
+}
+
+async function call(path, options) {
+  const res = await fetch(base + "/phrases" + path, { signal: AbortSignal.timeout(30000), ...options });
+  if (!res.ok) throw new Error(res.status);
+  return res.json();
+}
+
+async function practise(phrase, out) {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const parts = [], rec = new MediaRecorder(stream);
+  rec.ondataavailable = e => parts.push(e.data);
+  rec.start();
+  out.textContent = "Say it now...";
+  await new Promise(r => setTimeout(r, 4000));
+  await new Promise(done => { rec.onstop = done; rec.stop(); });
+  stream.getTracks().forEach(t => t.stop());
+  const blob = new Blob(parts, { type: rec.mimeType }), form = new FormData();
+  form.append("audio", blob, blob.type.includes("mp4") ? "try.mp4" : "try.webm");
+  out.textContent = "Checking...";
+  let result;
+  try {
+    result = await call("/" + phrase.id + "/practise", { method: "POST", body: form });
+  } catch (e) {
+    out.textContent = "Couldn't check that. Tap Practise to try again.";
+    return;
+  }
+  out.textContent = (result.close ? "✓ I understood you: " : "Not quite. I heard: ") + result.heard;
+}
+
+function card(phrase, saved) {
+  const box = document.createElement("article");
+  add(box, "p", phrase.text, "said").lang = phrase.lang.slice(0, 2);
+  const roman = add(box, "p", "", "soft");
+  add(box, "p", phrase.meaning);
+  const out = add(box, "p", "", "soft");
+  button(box, "🔊 Listen", async () => { player.src = base + "/phrases/" + phrase.id + "/audio"; await player.play(); });
+  if (phrase.lang !== "en-IN")
+    button(box, "Aa Say it like", async () => { roman.textContent = (await call("/" + phrase.id + "/romanised")).roman; });
+  button(box, "🎤 Practise", () => practise(phrase, out));
+  if (saved) {
+    button(box, phrase.learned ? "★ Learned" : "☆ Mark learned", async () => { await call("/" + phrase.id + "/learned", { method: "POST" }); await show(); });
+    button(box, "Delete", async () => { await call("/" + phrase.id, { method: "DELETE" }); await show(); });
+  } else {
+    button(box, "＋ Save", async () => { await call("/" + phrase.id + "/save", { method: "POST" }); await show(); });
+  }
+  return box;
+}
+
+async function show() {
+  try {
+    const data = await call("");
+    $("saved").replaceChildren(...data.saved.map(p => card(p, true)));
+    $("recent").replaceChildren(...data.recent.map(p => card(p, false)));
+    $("progress").textContent = "Saved: " + data.saved.length + ", learned: " + data.saved.filter(p => p.learned).length;
+    $("status").textContent = data.saved.length || data.recent.length ? "" : "Nothing yet. Make a call first.";
+  } catch (e) {
+    $("status").textContent = "Couldn't load your words. Check the link.";
+  }
+}
+show();
+</script>
+</html>

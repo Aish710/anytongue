@@ -1,0 +1,14 @@
+.env
+__pycache__/
+.venv/
+my_voice.txt
+voices.json
+timings.log
+step*/
+
+tunnel.log
+selftest.txt
+phrasebook.json*
+*.tmp
+.DS_Store
+anytongue-upload/
