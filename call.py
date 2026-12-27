@@ -1020,6 +1020,12 @@ def audio(key, job):
     return core.audio_stream(job)
 
 
+@call.route("/")
+def home():
+    return ('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>AnyTongue</title>'
+            "<h1>AnyTongue</h1><p>Translated calls in each person's own language. Open your private call link to start.</p>")
+
+
 if __name__ == "__main__":
     base = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "http://127.0.0.1:5002"
     BASE["url"] = base
@@ -1030,4 +1036,4 @@ if __name__ == "__main__":
     for key, role in KEYS.items():
         print(f"\n{'YOUR' if role == 'me' else 'THEIR'} link:  {base}/c/{key}")
     print("\nEach person picks their language on their own screen. Add ?setup=1 to THEIR link to record their voice.\n")
-    call.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5002)), threaded=True)
+    call.run(host="127.0.0.1", port=5002, threaded=True)

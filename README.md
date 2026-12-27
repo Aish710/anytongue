@@ -43,7 +43,7 @@ Built with Python (Flask), plain JavaScript, streamed audio, long polling and Cl
 
 The cost is about 1 second more per translation. Details: [evaluation.md](evaluation.md), [evaluation-before.md](evaluation-before.md), [compare.md](compare.md).
 
-**151 automated tests**, from single functions to two browsers on a call, run offline with a stand-in for the AI service. See [TESTING.md](TESTING.md).
+**152 automated tests**, from single functions to two browsers on a call, run offline with a stand-in for the AI service. See [TESTING.md](TESTING.md).
 
 ## Run it (macOS)
 1. Install Python 3 and `cloudflared`.

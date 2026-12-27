@@ -1,6 +1,6 @@
 # Testing
 
-151 automated tests. They run offline: a stand-in replaces Sarvam, so no key or credit is needed.
+152 automated tests. They run offline: a stand-in replaces Sarvam, so no key or credit is needed.
 
 | Layer | File | Tests | What it covers |
 |---|---|---|---|
