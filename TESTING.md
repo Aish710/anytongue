@@ -1,10 +1,10 @@
 # Testing
 
-97 automated tests. They run offline: a stand-in replaces Sarvam, so no key or credit is needed.
+139 automated tests. They run offline: a stand-in replaces Sarvam, so no key or credit is needed.
 
 | Layer | File | Tests | What it covers |
 |---|---|---|---|
-| Unit | `tests/test_units.py` | 10 | Translation rules, memory limits, voice storage, one-screen app |
+| Unit | `tests/test_units.py` | 5 | Translation rules, memory limits, voice storage |
 | Server | `tests/test_call.py` | 20 | Delivery, retries, all language pairs, access control, meaning check |
 | Robustness | `tests/test_robustness.py` | 9 | Odd input and replies, many requests at once, browser protections |
 | Resilience | `tests/test_resilience.py` | 5 | Retrying a busy service, without ever saving a voice twice |
@@ -12,12 +12,18 @@
 | Learn and Connect | `tests/test_learn.py` | 17 | Phrasebook, practice, privacy, suggestion rules |
 | End to end | `tests/e2e/test_browser.py` | 15 | Two real browsers with a fake microphone, including interruptions |
 | Network and buttons | `tests/e2e/test_network.py` | 14 | A simulated 2G-like connection, outages, stalled sound, and every call button |
+| Screen sizes and rough handling | `tests/e2e/test_journeys.py` | 9 | Nine screen sizes from 320 px phones to desktop, double taps, redialling |
+| Same background everywhere | `tests/e2e/test_colours.py` | 1 | Call and flashcard screens match |
+| Names | `tests/test_names.py`, `tests/e2e/test_rename.py` | 5 | Anyone can set both names |
+| Repeats and echoes | `tests/test_repeats.py` | 5 | The same line, echoes, noise, reworded suggestions |
+| Calling | `tests/e2e/test_calling.py` | 13 | Ringer, accept and decline, speaker button, contacts, recents, remembered language, two devices in one room |
+| Contacts and history | `tests/test_contacts.py` | 13 | Separate links per person, call history, pausing the other microphone |
 | Retried question | `tests/test_ask_once.py` | 1 | A suggestion sent twice arrives once |
 
 ```
 python -m unittest discover tests            # everything except the browsers
 pip install -r requirements-dev.txt && playwright install chromium
-python -m unittest discover tests/e2e        # about a minute
+python -m unittest discover tests/e2e        # about five minutes
 ```
 Line coverage without the browser tests: `call.py` 91%, `app.py` 84%.
 
@@ -48,6 +54,15 @@ Each of these had a test that failed before the fix.
 23. An interrupted microphone broke the call until it was restarted.
 24. After the other person left, the screen said "Ringing".
 25. A retried suggestion could be delivered twice.
+26. On a small phone the answer buttons were hidden behind the call buttons.
+27. Language buttons were smaller than a comfortable tap target.
+28. The empty Learn page showed headings with nothing under them.
+29. The speaker button did nothing when tapped.
+30. A line could be delivered again and again through echo or repeats.
+31. A sound that broke off halfway was started again from the beginning.
+32. Two devices in one room sent the same sentence back and forth without end (found in a real call).
+33. Declining could be lost if an old request was still waiting.
+34. Reloading during playback left the other microphone paused.
 
 ## Hardening
 Automatic retry for a busy service or dropped connection, a lock around saved voices, and security headers on every call page (content policy, no framing, no referrer, no caching).

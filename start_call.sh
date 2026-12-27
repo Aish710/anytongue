@@ -13,4 +13,4 @@ done
 if [ -z "$URL" ]; then echo "No link. Last lines of tunnel.log:"; tail -5 tunnel.log; exit 1; fi
 echo "Wait about 15 seconds before opening the links below."
 caffeinate -i -w $$ &
-.venv/bin/python -u call.py "$URL" "${1:-Aishani}" "${2:-Grandma}"
+.venv/bin/python -u call.py "$URL" "$@"

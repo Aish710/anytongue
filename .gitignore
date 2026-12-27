@@ -9,6 +9,8 @@ step*/
 tunnel.log
 selftest.txt
 phrasebook.json*
+names.json*
 *.tmp
 .DS_Store
 anytongue-upload/
+calls.json*

@@ -45,15 +45,29 @@ class CallCase(unittest.TestCase):
     def setUp(self):
         self.real = app.sarvam_raw, app.log_time, app.VOICE_FILE, call.VOICES_FILE
         self.real_book = call.BOOK_FILE
+        self.real_names = call.NAMES_FILE
+        self.real_calls = call.CALLS_FILE
         self.sarvam = app.sarvam_raw = Sarvam()
         app.log_time = lambda *a: None
         self.folder = tempfile.TemporaryDirectory()
         app.VOICE_FILE = os.path.join(self.folder.name, "my_voice.txt")
         call.VOICES_FILE = os.path.join(self.folder.name, "voices.json")
         call.BOOK_FILE = os.path.join(self.folder.name, "phrasebook.json")
+        call.NAMES_FILE = os.path.join(self.folder.name, "names.json")
+        call.CALLS_FILE = os.path.join(self.folder.name, "calls.json")
+        call.NAMES.update(me="Aishani", her="Grandma")
+        for key, cid in list(call.CONTACT_OF.items()):
+            if cid != call.FIRST:
+                del call.CONTACT_OF[key], call.KEYS[key]
+        call.CONTACTS.clear()
+        call.CONTACTS[call.FIRST] = {"name": "Grandma", "lang": "od-IN"}
+        call.ACTIVE["id"] = call.FIRST
+        call.CURRENT.clear()
+        call.CHOSEN.clear()
+        call.PLAYING.update(me=0.0, her=0.0)
         for box in call.PHRASES.values():
             box.clear()
-        for store in (app.JOBS, call.CLAIMED, call.USED, call.DONE, call.CHECKS, call.ARRIVED, call.IDEAS, call.ASKED, call.HISTORY):
+        for store in (app.JOBS, call.CLAIMED, call.USED, call.DONE, call.CHECKS, call.ARRIVED, call.IDEAS, call.ASKED, call.HISTORY, call.RECENT, call.DECLINED):
             store.clear()
         for box in call.INBOX.values():
             box.clear()
@@ -64,6 +78,8 @@ class CallCase(unittest.TestCase):
 
     def tearDown(self):
         call.BOOK_FILE = self.real_book
+        call.NAMES_FILE = self.real_names
+        call.CALLS_FILE = self.real_calls
         app.sarvam_raw, app.log_time, app.VOICE_FILE, call.VOICES_FILE = self.real
         self.folder.cleanup()
 

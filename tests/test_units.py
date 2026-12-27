@@ -1,9 +1,8 @@
-"""Small pieces on their own, plus the one-screen app."""
-import io
+"""Small pieces on their own, ."""
 import os
 import unittest
 
-from support import CallCase, app, call
+from support import CallCase, call
 
 
 class Pieces(CallCase):
@@ -32,37 +31,6 @@ class Pieces(CallCase):
         call.store_voices({"me": {"A": "1"}, "her": {}})
         self.assertEqual(call.load_voices()["me"], {"A": "1"})
         self.assertFalse(os.path.exists(call.VOICES_FILE + ".tmp"))
-
-
-class OneScreenApp(CallCase):
-    def setUp(self):
-        super().setUp()
-        self.client = app.app.test_client()
-
-    def say(self, **form):
-        return self.client.post("/say", data={"audio": (io.BytesIO(b"a"), "c.webm"), **form})
-
-    def test_both_directions(self):
-        for form in ({"lang": "od-IN"}, {"lang": "hi-IN", "who": "her"}):
-            self.assertEqual(self.say(**form).status_code, 200, form)
-
-    def test_bad_requests(self):
-        self.assertEqual(self.client.post("/say").status_code, 400)
-        self.assertEqual(self.say(lang="fr-FR").status_code, 400)
-
-    def test_service_failure_is_reported_not_crashed(self):
-        self.sarvam.failing = {"/speech-to-text"}
-        self.assertEqual(self.say(lang="od-IN").status_code, 502)
-
-    def test_voice_save_and_delete(self):
-        form = {"audio": (io.BytesIO(b"v"), "v.webm")}
-        self.assertTrue(self.client.post("/my-voice", data=form).get_json()["saved"])
-        self.assertEqual(app.my_voice_id(), "voice-123")
-        self.assertFalse(self.client.delete("/my-voice").get_json()["saved"])
-
-    def test_expired_sentence(self):
-        self.assertEqual(self.client.get("/audio/none").status_code, 404)
-        self.assertEqual(self.client.get("/roman/none").status_code, 404)
 
 
 if __name__ == "__main__":

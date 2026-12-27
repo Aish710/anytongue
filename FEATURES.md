@@ -19,6 +19,7 @@
 - Suggestion never speaks to the other person unless you press Ask: tested
 
 ## Learn
+- One flashcard at a time: Show answer, then Again or Got it: browser test
 - Original script, meaning and language kept: `LEA01`
 - Fragments and long speeches not offered: `LEA02`
 - No duplicates: `LEA03`

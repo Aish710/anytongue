@@ -96,7 +96,7 @@ class Connect(CallCase):
     def test_CON01_the_model_is_given_the_conversation(self):
         self.say("her")
         self.post("me", "/idea")
-        prompt = next(k["json"]["messages"][0]["content"] for p, k in self.sarvam.calls if "chat" in p)
+        prompt = next(" ".join(m["content"] for m in k["json"]["messages"]) for p, k in self.sarvam.calls if "chat" in p)
         self.assertIn("Grandma:", prompt)
 
     def test_CON02_a_repeated_question_is_replaced(self):

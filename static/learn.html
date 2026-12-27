@@ -1,48 +1,60 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>AnyTongue words</title>
 <style>
-  body{margin:0 auto;max-width:30rem;padding:1rem;background:#0b141a;color:#fff;font-family:system-ui,sans-serif}
-  a{color:#8fd3ff}
-  button{font:inherit;border:0;border-radius:999px;background:#2a3942;color:#fff;padding:.6rem 1rem;margin:.2rem;cursor:pointer}
-  article{background:#111b21;border-radius:16px;padding:1rem;margin:.8rem 0}
-  .said{font-size:1.6rem;margin:0}
-  .soft{color:#8696a0;margin:.3rem 0}
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{margin:0 auto;max-width:36rem;height:100dvh;display:flex;flex-direction:column;background:#0b141a;color:#fff;
+       font-family:system-ui,sans-serif;text-align:center}
+  button,a{font:inherit;min-height:2.75rem}
+  button{border:0;border-radius:999px;background:#202c33;color:#fff;padding:.5rem 1.2rem;cursor:pointer}
+  header{display:flex;justify-content:space-between;align-items:center;padding:0 1rem}
+  header a{color:#8fc1ff;display:flex;align-items:center;text-decoration:none}
+  main{flex:1;min-height:0;overflow-y:auto;padding:1rem;display:flex;flex-direction:column}
+  #card{margin:auto 0;overflow-wrap:anywhere}
+  #said{font-size:1.9rem;line-height:1.4;margin:.3rem 0}
+  #back{border-top:1px solid #202c33;margin-top:1rem;padding-top:.5rem}
+  #meaning{font-size:1.4rem;margin:.4rem 0}
+  .soft{color:#aaa;margin:.3rem 0}
+  #tools button{background:none;border:1px solid #666;margin:.2rem}
+  #remove{background:none;color:#aaa;text-decoration:underline}
+  footer{border-top:1px solid #202c33;padding:.5rem 1rem calc(.5rem + env(safe-area-inset-bottom))}
+  #count{margin:0 0 .4rem}
+  #new{color:#7ab8ff} #learning{color:#ff7b72} #done{color:#56d364}
+  #answer{display:flex;gap:.8rem;justify-content:center}
+  #answer button,#show,#restart{min-width:9rem}
+  #good{background:#238636}
 </style>
-<a id="back">← Back to the call</a>
-<h1>Words from your calls</h1>
-<p class="soft">Things the other person really said. Only text you save is kept, on the computer running the call. Ask them before saving.</p>
-<p id="status" role="status"></p>
-<h2 id="progress">Saved</h2>
-<div id="saved"></div>
-<h2>Heard recently</h2>
-<div id="recent"></div>
+<header><a id="home">← Call</a><span class="soft">Words from your calls</span></header>
+<main>
+  <div id="card" hidden>
+    <p id="said"></p>
+    <div id="back" hidden>
+      <p id="roman" class="soft"></p>
+      <p id="meaning"></p>
+      <div id="tools"><button id="listen">🔊 Listen</button><button id="practise">🎤 Practise</button></div>
+      <p id="out" class="soft" role="status"></p>
+      <p class="soft"><small>Again or Got it keeps these words as text. Ask them first.</small></p>
+      <button id="remove">Remove</button>
+    </div>
+  </div>
+  <p id="status" role="status" style="margin:auto 0"></p>
+</main>
+<footer>
+  <p id="count" aria-label="new, learning, learned"></p>
+  <button id="show" hidden>Show answer</button>
+  <div id="answer" hidden><button id="again">Again</button><button id="good">Got it</button></div>
+  <button id="restart" hidden>Review all again</button>
+</footer>
 <script>
 const $ = id => document.getElementById(id);
 const base = location.pathname.replace(/\/learn\/?$/, "");
 const player = new Audio();
-$("back").href = base;
-
-function add(parent, tag, text, cls) {
-  const el = document.createElement(tag);
-  el.textContent = text;
-  if (cls) el.className = cls;
-  parent.append(el);
-  return el;
-}
-
-function button(parent, label, action) {
-  const b = add(parent, "button", label);
-  b.onclick = async () => {
-    b.disabled = true;
-    try { await action(b); } catch (e) { $("status").textContent = "That didn't work. Please try again."; }
-    b.disabled = false;
-  };
-  return b;
-}
+$("home").href = base;
+let data = { saved: [], recent: [] }, queue = [], busy = false;
 
 async function call(path, options) {
   const res = await fetch(base + "/phrases" + path, { signal: AbortSignal.timeout(30000), ...options });
@@ -50,58 +62,119 @@ async function call(path, options) {
   return res.json();
 }
 
-async function practise(phrase, out) {
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-  const parts = [], rec = new MediaRecorder(stream);
-  rec.ondataavailable = e => parts.push(e.data);
-  rec.start();
-  out.textContent = "Say it now...";
-  await new Promise(r => setTimeout(r, 4000));
-  await new Promise(done => { rec.onstop = done; rec.stop(); });
-  stream.getTracks().forEach(t => t.stop());
-  const blob = new Blob(parts, { type: rec.mimeType }), form = new FormData();
-  form.append("audio", blob, blob.type.includes("mp4") ? "try.mp4" : "try.webm");
-  out.textContent = "Checking...";
-  let result;
-  try {
-    result = await call("/" + phrase.id + "/practise", { method: "POST", body: form });
-  } catch (e) {
-    out.textContent = "Couldn't check that. Tap Practise to try again.";
+function count() {
+  const learned = data.saved.filter(p => p.learned).length;
+  const parts = [["new", data.recent.length], ["learning", data.saved.length - learned], ["done", learned]].map(([id, n]) => {
+    const s = document.createElement("span");
+    s.id = id;
+    s.textContent = n;
+    return s;
+  });
+  $("count").replaceChildren(parts[0], " + ", parts[1], " + ", parts[2]);
+}
+
+function front() {
+  const phrase = queue[0];
+  count();
+  $("card").hidden = $("show").hidden = !phrase;
+  $("back").hidden = $("answer").hidden = true;
+  $("restart").hidden = !!phrase || !data.saved.length;
+  $("status").hidden = !!phrase;
+  if (!phrase) {
+    $("status").textContent = data.saved.length ? "All done for now 🎉" : "Nothing yet. Make a call first.";
     return;
   }
-  out.textContent = (result.close ? "✓ I understood you: " : "Not quite. I heard: ") + result.heard;
+  $("said").textContent = phrase.text;
+  $("said").lang = phrase.lang.slice(0, 2);
+  $("meaning").textContent = phrase.meaning;
+  $("roman").textContent = $("out").textContent = "";
 }
 
-function card(phrase, saved) {
-  const box = document.createElement("article");
-  add(box, "p", phrase.text, "said").lang = phrase.lang.slice(0, 2);
-  const roman = add(box, "p", "", "soft");
-  add(box, "p", phrase.meaning);
-  const out = add(box, "p", "", "soft");
-  button(box, "🔊 Listen", async () => { player.src = base + "/phrases/" + phrase.id + "/audio"; await player.play(); });
-  if (phrase.lang !== "en-IN")
-    button(box, "Aa Say it like", async () => { roman.textContent = (await call("/" + phrase.id + "/romanised")).roman; });
-  button(box, "🎤 Practise", () => practise(phrase, out));
-  if (saved) {
-    button(box, phrase.learned ? "★ Learned" : "☆ Mark learned", async () => { await call("/" + phrase.id + "/learned", { method: "POST" }); await show(); });
-    button(box, "Delete", async () => { await call("/" + phrase.id, { method: "DELETE" }); await show(); });
-  } else {
-    button(box, "＋ Save", async () => { await call("/" + phrase.id + "/save", { method: "POST" }); await show(); });
-  }
-  return box;
-}
-
-async function show() {
+async function load(all) {
   try {
-    const data = await call("");
-    $("saved").replaceChildren(...data.saved.map(p => card(p, true)));
-    $("recent").replaceChildren(...data.recent.map(p => card(p, false)));
-    $("progress").textContent = "Saved: " + data.saved.length + ", learned: " + data.saved.filter(p => p.learned).length;
-    $("status").textContent = data.saved.length || data.recent.length ? "" : "Nothing yet. Make a call first.";
+    data = await call("");
+    queue = all ? [...data.saved] : [...data.saved.filter(p => !p.learned), ...data.recent];
+    front();
   } catch (e) {
+    $("status").hidden = false;
     $("status").textContent = "Couldn't load your words. Check the link.";
   }
 }
-show();
+
+$("show").onclick = async () => {
+  const phrase = queue[0];
+  $("show").hidden = true;
+  $("back").hidden = $("answer").hidden = false;
+  if (phrase.lang === "en-IN") return;
+  try {
+    const roman = (await call("/" + phrase.id + "/romanised")).roman;   // how to say it
+    if (queue[0] === phrase) $("roman").textContent = roman;
+  } catch (e) { /* the card still works without it */ }
+};
+
+// Again and Got it save the words; "Again" brings the card back at the end
+async function grade(good) {
+  if (busy) return;
+  busy = true;
+  const phrase = queue[0];
+  try {
+    if (!data.saved.some(p => p.id === phrase.id)) await call("/" + phrase.id + "/save", { method: "POST" });
+    if (!!phrase.learned !== good) await call("/" + phrase.id + "/learned", { method: "POST" });
+    phrase.learned = good;
+    data = await call("");
+    queue.shift();
+    if (!good) queue.push(phrase);
+    front();
+  } catch (e) {
+    $("out").textContent = "That didn't work. Please try again.";
+  }
+  busy = false;
+}
+$("good").onclick = () => grade(true);
+$("again").onclick = () => grade(false);
+$("restart").onclick = () => load(true);
+
+$("remove").onclick = async () => {
+  if (busy) return;
+  busy = true;
+  try {
+    await call("/" + queue[0].id, { method: "DELETE" });
+    data = await call("");
+    queue.shift();
+    front();
+  } catch (e) {
+    $("out").textContent = "That didn't work. Please try again.";
+  }
+  busy = false;
+};
+
+$("listen").onclick = async () => {
+  player.src = base + "/phrases/" + queue[0].id + "/audio";
+  try { await player.play(); } catch (e) { $("out").textContent = "Couldn't play it. Try again."; }
+};
+
+$("practise").onclick = async () => {
+  const phrase = queue[0], out = $("out");
+  $("practise").disabled = true;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const parts = [], rec = new MediaRecorder(stream);
+    rec.ondataavailable = e => parts.push(e.data);
+    rec.start();
+    out.textContent = "Say it now...";
+    await new Promise(r => setTimeout(r, 4000));
+    await new Promise(done => { rec.onstop = done; rec.stop(); });
+    stream.getTracks().forEach(t => t.stop());
+    const blob = new Blob(parts, { type: rec.mimeType }), form = new FormData();
+    form.append("audio", blob, blob.type.includes("mp4") ? "try.mp4" : "try.webm");
+    out.textContent = "Checking...";
+    const result = await call("/" + phrase.id + "/practise", { method: "POST", body: form });
+    if (queue[0] === phrase) out.textContent = (result.close ? "✓ I understood you: " : "Not quite. I heard: ") + result.heard;
+  } catch (e) {
+    out.textContent = "Couldn't check that. Tap Practise to try again.";
+  }
+  $("practise").disabled = false;
+};
+load();
 </script>
 </html>

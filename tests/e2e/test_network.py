@@ -104,9 +104,13 @@ class Buttons(BrowserCase):
     def test_every_language_can_be_chosen(self):
         me = self.open("me")
         for code in ("hi-IN", "od-IN", "en-IN"):
+            if not me.locator("#langs").is_visible():
+                me.click("#langbtn")
             me.click(f"[data-lang={code}]")
             self.wait_until(lambda: call.LANG["me"] == code)
         for code in ("bn-IN", "ta-IN", "te-IN", "mr-IN", "gu-IN", "kn-IN", "ml-IN", "pa-IN"):
+            if not me.locator("#langs").is_visible():
+                me.click("#langbtn")
             me.select_option("#other", code)
             self.wait_until(lambda: call.LANG["me"] == code)
 
@@ -134,16 +138,17 @@ class Buttons(BrowserCase):
         self.assertIn(self.key["her"], me.locator("#invite").get_attribute("href"))
         expect(self.open("her").locator("#invite")).to_be_hidden()
 
-    def test_a_saved_phrase_can_be_heard_and_marked_learned(self):
+    def test_a_card_can_be_heard_and_brought_back_with_again(self):
         call.PHRASES["me"].append({"id": "p1", "text": "two words", "meaning": "meaning", "lang": "od-IN"})
         me = self.open("me")
         me.click("#learn")
-        me.locator("#recent").get_by_text("Save").click()
-        saved = me.locator("#saved article").first
+        me.click("#show")
         with me.expect_response("**/phrases/p1/audio"):
-            saved.get_by_text("Listen").click()
-        saved.get_by_text("Mark learned").click()
-        expect(me.locator("#progress")).to_have_text("Saved: 1, learned: 1")
+            me.click("#listen")
+        me.click("#again")
+        expect(me.locator("#learning")).to_have_text("1")
+        expect(me.locator("#said")).to_have_text("two words")
+        expect(me.locator("#meaning")).to_be_hidden()
 
 
 if __name__ == "__main__":

@@ -1,23 +1,18 @@
-"""AnyTongue one-screen app: a two-way talk between English and Hindi or Odia."""
+"""Shared Sarvam code for AnyTongue: requests with retries, and streamed speech."""
 import os
 import time
 import uuid
 
 import requests
 from dotenv import load_dotenv
-from flask import Flask, Response, jsonify, request
+from flask import Response, jsonify
 
 load_dotenv()
 VOICE_FILE = "my_voice.txt"  # remembers the ID of your saved voice
 API = "https://api.sarvam.ai"
-LANGUAGES = {"hi-IN", "od-IN"}  # Hindi, Odia
 WEB = requests.Session()  # keeps the connection to Sarvam open, so each step skips reconnecting
 BUSY = {429, 502, 503, 504}  # answers that usually pass if asked again shortly
 JOBS = {}  # recent sentences, kept in memory only, so their audio can be streamed
-
-app = Flask(__name__, static_folder="static")
-app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # refuse huge uploads
-
 
 def log_time(step, started):
     """Step names and durations only, never what was said."""
@@ -54,125 +49,12 @@ def sarvam(path, method="POST", **kwargs):
     return sarvam_raw(path, method, **kwargs).json()
 
 
-@app.get("/")
-def home():
-    return app.send_static_file("index.html")
-
-
 def my_voice_id():
     try:
         with open(VOICE_FILE) as f:
             return f.read().strip()
     except FileNotFoundError:
         return ""
-
-
-@app.get("/my-voice")
-def has_voice():
-    return jsonify(saved=bool(my_voice_id()))
-
-
-@app.post("/my-voice")
-def save_voice():
-    audio = request.files.get("audio")
-    if not audio:
-        return jsonify(error="No recording received."), 400
-    kind = (audio.mimetype or "audio/webm").split(";")[0]
-    try:
-        voice_id = sarvam(
-            "/voices/create",
-            files={"file": (audio.filename, audio.read(), kind)},
-            data={"name": "ask-grandma-me", "language": "en-IN"},
-        )["data"]["voice_id"]
-    except (RuntimeError, requests.RequestException, KeyError) as e:
-        return jsonify(error=str(e)), 502
-    with open(VOICE_FILE, "w") as f:
-        f.write(voice_id)
-    return jsonify(saved=True)
-
-
-@app.delete("/my-voice")
-def delete_voice():
-    voice_id = my_voice_id()
-    if voice_id:
-        try:
-            sarvam(f"/voices/delete/{voice_id}", method="DELETE")
-        except (RuntimeError, requests.RequestException) as e:
-            return jsonify(error=str(e)), 502
-        os.remove(VOICE_FILE)
-    return jsonify(saved=False)
-
-
-@app.post("/say")
-def say():
-    audio = request.files.get("audio")
-    if not audio:
-        return jsonify(error="No recording received."), 400
-    lang = request.form.get("lang", "hi-IN")
-    if lang not in LANGUAGES:
-        return jsonify(error="That language is not supported."), 400
-    kind = (audio.mimetype or "audio/webm").split(";")[0]
-    if request.form.get("who") == "her":
-        return hear_her(audio, kind, lang)
-    try:
-        # 1. English speech -> English text
-        english = (sarvam(
-            "/speech-to-text",
-            files={"file": (audio.filename, audio.read(), kind)},
-            data={"model": "saaras:v4", "mode": "transcribe", "language_code": "en-IN"},
-        )["transcript"] or "").strip()
-        if not english:
-            return jsonify(error="I didn't catch that. Please try again."), 422
-
-        # 2. English -> everyday (not textbook) Hindi or Odia
-        translated = sarvam(
-            "/translate",
-            json={
-                "input": english[:1000],
-                "source_language_code": "en-IN",
-                "target_language_code": lang,
-                "model": "mayura:v1",
-                "mode": "modern-colloquial",
-            },
-        )["translated_text"]
-
-    except (RuntimeError, requests.RequestException, KeyError) as e:
-        return jsonify(error=str(e)), 502
-
-    voice_id = my_voice_id() if request.form.get("mine") == "yes" else ""
-    job = remember(native=translated, native_lang=lang, speak=translated, speak_lang=lang, voice=voice_id, pace=0.9)
-    return jsonify(id=job, english=english, native=translated)
-
-
-def hear_her(audio, kind, lang):
-    """The other direction: her Hindi or Odia speech -> English."""
-    try:
-        # 1. Her speech -> text in her language
-        original = (sarvam(
-            "/speech-to-text",
-            files={"file": (audio.filename, audio.read(), kind)},
-            data={"model": "saaras:v4", "mode": "transcribe", "language_code": lang},
-        )["transcript"] or "").strip()
-        if not original:
-            return jsonify(error="I didn't catch that. Please try again."), 422
-
-        # 2. Her language -> English
-        english = sarvam(
-            "/translate",
-            json={
-                "input": original[:1000],
-                "source_language_code": lang,
-                "target_language_code": "en-IN",
-                "model": "mayura:v1",
-            },
-        )["translated_text"]
-
-    except (RuntimeError, requests.RequestException, KeyError) as e:
-        return jsonify(error=str(e)), 502
-
-    # Never in your cloned voice: these are her words
-    job = remember(native=original, native_lang=lang, speak=english, speak_lang="en-IN", voice="", pace=1.0)
-    return jsonify(id=job, english=english, native=original)
 
 
 def remember(**job):
@@ -183,23 +65,6 @@ def remember(**job):
     return key
 
 
-@app.get("/roman/<key>")
-def roman(key):
-    """Her-language words written in English letters. Loaded after the text is on screen."""
-    job = JOBS.get(key)
-    if not job:
-        return jsonify(error="That sentence has expired."), 404
-    try:
-        text = sarvam(
-            "/transliterate",
-            json={"input": job["native"], "source_language_code": job["native_lang"], "target_language_code": "en-IN"},
-        )["transliterated_text"]
-    except (RuntimeError, requests.RequestException, KeyError) as e:
-        return jsonify(error=str(e)), 502
-    return jsonify(roman=text)
-
-
-@app.get("/audio/<key>")
 def audio_stream(key):
     """Pass the speech to the browser piece by piece, so it can start playing early."""
     job = JOBS.get(key)
@@ -253,7 +118,3 @@ def audio_stream(key):
             job["mp3"] = b"".join(got)
 
     return Response(pieces(), mimetype="audio/mpeg")
-
-
-if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5001)

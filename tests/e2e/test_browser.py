@@ -135,6 +135,7 @@ class QuietCall(BrowserCase):
             route.abort()
 
         her.route("**/lang?*", drop_first)
+        her.click("#langbtn")
         her.click("[data-lang=hi-IN]")
         me.evaluate("fetch(base + '/say', {method: 'POST', body: (() => { const f = new FormData();"
                     "f.append('who', 'me'); f.append('audio', new Blob(['x']), 'c.webm'); return f; })()})")
@@ -213,7 +214,7 @@ class Interruptions(BrowserCase):
 
 
 class LearnPage(BrowserCase):
-    def test_phrase_from_a_call_can_be_saved_practised_and_deleted(self):
+    def test_phrase_from_a_call_becomes_a_card_that_can_be_graded_and_removed(self):
         self.sarvam.heard = "two words"
         me, her = self.connect()
         expect(me.locator("#check")).to_contain_text("Meaning checked", timeout=20000)
@@ -221,19 +222,20 @@ class LearnPage(BrowserCase):
         me.click("#join")
         her.click("#join")
         me.click("#learn")
-        card = me.locator("#recent article").first
-        expect(card.locator(".said")).to_have_text("two words")
-        card.get_by_text("Save").click()
-        saved = me.locator("#saved article").first
-        saved.get_by_text("Say it like").click()
-        expect(saved).to_contain_text("roman")
-        saved.get_by_text("Practise").click()
-        expect(saved).to_contain_text("I understood you", timeout=10000)
+        expect(me.locator("#said")).to_have_text("two words")
+        expect(me.locator("#meaning")).to_be_hidden()
+        me.click("#show")
+        expect(me.locator("#roman")).to_have_text("roman")
+        me.click("#practise")
+        expect(me.locator("#out")).to_contain_text("I understood you", timeout=10000)
+        me.click("#good")
+        expect(me.locator("#done")).to_have_text("1")
         me.reload()
-        expect(me.locator("#saved article")).to_have_count(1)
-        me.locator("#saved").get_by_text("Delete").click()
-        expect(me.locator("#saved article")).to_have_count(0)
-        self.assertLessEqual(me.evaluate("document.documentElement.scrollWidth"), 360)
+        expect(me.locator("#status")).to_have_text("All done for now 🎉")
+        me.click("#restart")
+        me.click("#show")
+        me.click("#remove")
+        expect(me.locator("#status")).to_have_text("Nothing yet. Make a call first.")
 
     def test_suggestion_can_be_dismissed(self):
         self.sarvam.chat = "What did you cook?"

@@ -12,11 +12,11 @@ I speak English, my grandma speaks Odia, and talking to each other is hard.
 | **No tapping to talk** | A short pause sends the phrase. |
 | **Checked meaning** | Each phrase is translated back and compared. You're warned if it seems to have changed. |
 | **Keeps you talking** | One button suggests a question about family, food or memories. |
-| **Teaches you** | Phrases they really said become a phrasebook you can hear and practise. |
+| **Teaches you** | Phrases they really said become flashcards you can hear and practise. |
 
-![Learn page, shown with sample phrases](docs/learn.png)
+![Flashcard front and back, shown with a sample phrase](docs/learn.png)
 
-It can speak in your own saved voice and offers 11 languages.
+It works like a phone: recent calls, contacts, a ringtone, and a language remembered for each person. It can speak in your own saved voice (tap **My voice** during a call) and offers 11 languages.
 
 ## How it works
 ```mermaid
@@ -27,23 +27,27 @@ flowchart LR
 Python (Flask), plain JavaScript, streamed audio, long polling, Cloudflare Tunnel.
 
 ## Built to be safe and reliable
+- While one phone is playing, the other microphone pauses, and echoes and repeated lines are dropped.
+- After a quiet spell, the caller is offered a question. Nothing is said to the other person unless the caller asks.
 - One device per link, and a limit on requests per minute.
 - Retries for up to 90 seconds on a weak network, without delivering a phrase twice.
 - A stalled sound or an interrupted microphone recovers by itself.
 - A brief service failure is retried automatically.
-- 97 automated tests, from single functions to two browsers on a call. See [TESTING.md](TESTING.md).
+- 139 automated tests, from single functions to two browsers on a call. See [TESTING.md](TESTING.md).
 
 ## Run it (macOS)
 1. Install Python 3 and `cloudflared`.
 2. `python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`
 3. Copy `.env.example` to `.env` and add your Sarvam API key. Never share `.env`.
-4. `./start_call.sh "Your name" "Their name"`
+4. `./start_call.sh`, then open your link. Add people under **Contacts**
 
 Measure it: `python evaluate.py` (accuracy) and `python report.py` (speed in real calls).
 
 ## Limits and privacy
 - People take turns; there is a short delay.
 - Translations can be wrong. The check can miss mistakes, and can't tell if you were misheard.
+- Call history (who, when, how long, never what was said), contacts and languages are kept on that computer too.
+- One call at a time, even with several contacts.
 - Phrases you save are kept as text on the computer running the call. Ask before saving.
 - Speech and saved voices go to Sarvam AI. Not end-to-end encrypted.
 - The other phone rings only while the page is open. Links change at each restart.
