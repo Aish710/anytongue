@@ -67,7 +67,7 @@ class CallCase(unittest.TestCase):
         call.PLAYING.update(me=0.0, her=0.0)
         for box in call.PHRASES.values():
             box.clear()
-        for store in (app.JOBS, call.CLAIMED, call.USED, call.DONE, call.CHECKS, call.ARRIVED, call.IDEAS, call.ASKED, call.HISTORY, call.RECENT, call.DECLINED):
+        for store in (app.JOBS, call.CLAIMED, call.USED, call.DONE, call.CHECKS, call.ARRIVED, call.IDEAS, call.ASKED, call.HISTORY, call.RECENT, call.DECLINED, call.CLIPS, call.VERDICTS):
             store.clear()
         for box in call.INBOX.values():
             box.clear()

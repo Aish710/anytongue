@@ -1,11 +1,13 @@
 # Testing
 
-145 automated tests. They run offline: a stand-in replaces Sarvam, so no key or credit is needed.
+151 automated tests. They run offline: a stand-in replaces Sarvam, so no key or credit is needed.
 
 | Layer | File | Tests | What it covers |
 |---|---|---|---|
 | Unit | `tests/test_units.py` | 5 | Translation rules, memory limits, voice storage |
 | Careful translation | `tests/test_careful.py` | 6 | Retrying a changed meaning, untranslated English, time limit |
+| Say it yourself | `tests/test_sayit.py`, `tests/e2e/test_myself.py` | 5 | Your recording reaches them only if the phrase can be made out |
+| Simultaneous taps | `tests/test_ask_race.py` | 1 | One question is sent once |
 | Server | `tests/test_call.py` | 20 | Delivery, retries, all language pairs, access control, meaning check |
 | Robustness | `tests/test_robustness.py` | 9 | Odd input and replies, many requests at once, browser protections |
 | Resilience | `tests/test_resilience.py` | 5 | Retrying a busy service, without ever saving a voice twice |
@@ -65,6 +67,7 @@ Each of these had a test that failed before the fix.
 33. Declining could be lost if an old request was still waiting.
 34. Reloading during playback left the other microphone paused.
 35. A sentence could be spoken to the listener still in English, and the meaning check passed it.
+36. Two "Ask this" requests arriving together sent the question twice (found by the tests on GitHub).
 
 ## Hardening
 Automatic retry for a busy service or dropped connection, a lock around saved voices, and security headers on every call page (content policy, no framing, no referrer, no caching).

@@ -7,7 +7,8 @@
 - Speech to text, translation and speech, both directions: tested
 - Pause detection, mute, replay, subtitles: partly tested
 - Reconnecting and safe retries on a weak network: tested
-- Meaning check after each phrase: tested
+- Meaning check, with another translation tried before speaking (from English): tested
+- Contacts and call history: tested
 - Saved voices with consent, and deletion: tested
 
 ## Connect
@@ -33,9 +34,11 @@
 - Practise: says whether you were understood, not a pronunciation grade: `LEA12`
 - Damaged file set aside, not erased: `LEA13`
 
+- Say it yourself: your recording is sent only if the phrase can be made out: tested with a stand-in only
+
 ## Not built
 - Topic detection, conversation starters before a call, filtering of intrusive questions
 - Search or filter in the phrasebook, spaced repetition, quizzes, streaks
-- Call summaries, call history, accounts
+- Call summaries, accounts
 - A separate accessibility mode or spoken instructions
 - Ringing when the page is closed

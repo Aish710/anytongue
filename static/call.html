@@ -42,6 +42,10 @@
   .list .who small{display:block}
   .list .bad{color:#ff6b6b}
   .list .pill{margin:0;padding:.5rem .8rem}
+  #try{position:fixed;inset:0;z-index:5;overflow:auto;background:#111b21;text-align:center;padding:1rem}
+  #try[hidden]{display:none}
+  #tryphrase{font-size:1.8rem;line-height:1.5;margin:.5rem 0}
+  #tryroman{font-size:1.2rem;margin:.3rem 0}
   #bar{flex:none;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:.6rem .5rem calc(.6rem + env(safe-area-inset-bottom))}
   #controls{display:grid;grid-template-columns:repeat(3,6rem);justify-content:center;gap:.6rem .8rem}
   #controls:not(:has(button:not([hidden]))){display:none}
@@ -135,6 +139,17 @@
   </div>
   <p><small id="notice"></small></p>
 </main>
+<div id="try" hidden role="dialog" aria-label="Say it yourself">
+  <h2>Say it yourself</h2>
+  <p id="tryphrase"></p>
+  <p id="tryroman"></p>
+  <p id="trymeaning"></p>
+  <p id="trynote" role="status"></p>
+  <button id="tryhear" class="pill">🔊 Hear it</button>
+  <button id="tryrec" class="pill chosen">🎙️ Say it</button>
+  <button id="trynext" class="pill">Next phrase</button>
+  <button id="tryclose" class="pill">Close</button>
+</div>
 <div id="bar">
   <div id="controls">
     <button id="mute" class="round" hidden><b></b><span></span></button>
@@ -142,6 +157,7 @@
     <button id="replay" class="round" hidden disabled><b></b><span></span></button>
     <button id="idea" class="round" hidden><b></b><span></span></button>
     <button id="more" class="round" hidden><b></b><span></span></button>
+    <button id="sayit" class="round" hidden><b></b><span></span></button>
   </div>
   <div id="callrow">
     <button id="decline" class="round" hidden><b></b><span></span></button>
@@ -167,6 +183,7 @@ const ICONS = {
   quiet: svg('<path d="M4 9v6h4l5 4V5L8 9H4z"/>'),
   again: svg('<path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v5h5"/>'),
   bulb: svg('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c1 1 1 1.500 1 2.500h6c0-1 0-1.500 1-2.500A6 6 0 0 0 12 3z"/>'),
+  chat: svg('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
   voice: svg('<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 7a4 4 0 0 1 0 6M20 5a7 7 0 0 1 0 10"/>')
 };
 const base = location.pathname.replace(/\/$/, "");
@@ -237,6 +254,7 @@ function draw() {
   button("replay", word("hear"), "again");
   button("idea", word("ideas"), "bulb");
   button("more", word("myvoice"), "voice");
+  button("sayit", "Say it", "chat");
   $("more").classList.toggle("active", !!$("speaker").value);
   $("notice").textContent = word("notice");
   $("ask").textContent = word("ask");
@@ -670,6 +688,7 @@ $("dismiss").onclick = () => {
 };
 
 $("ask").onclick = async () => {
+  if ($("ask").hidden) return;   // the second tap of a double tap
   $("ask").hidden = $("dismiss").hidden = true;
   const res = await fetch(base + "/ask/" + ideaId + "?lang=" + lang + "&speaker=" + encodeURIComponent($("speaker").value), { method: "POST", signal: limit() }).catch(() => null);
   $("suggestion").textContent = res && res.ok ? "Sent." : "Couldn't send it. Try again.";
@@ -751,6 +770,8 @@ $("remove").onclick = async () => {
 function hangUp() {
   live = false;
   peerBusy = false;
+  closeTry();
+  $("sayit").hidden = true;
   document.body.classList.remove("busy", "picking");
   $("voices").hidden = true;
   clearInterval(clock);
@@ -809,6 +830,7 @@ $("join").onclick = async () => {
     setMuted(!$("auto").checked);
     $("idea").hidden = role !== "me";
     $("more").hidden = role !== "me" && !setup;   // her screen stays simple
+    $("sayit").hidden = role !== "me";
     say("ringing");
     stopRinging();
     $("learn").hidden = true;
@@ -822,6 +844,106 @@ $("join").onclick = async () => {
   }
   $("join").disabled = false;
 };
+
+// "Say it yourself": say one of their phrases in their language, and they hear your real voice.
+// The normal microphone is paused while this is open.
+let tries = [], tryAt = 0, attempt = null;
+const theirPhrase = () => tries[tryAt];
+
+$("sayit").onclick = async () => {
+  $("try").hidden = false;
+  recording = true;
+  cut(false);
+  tries = [];
+  showTry();
+  try {
+    const [info, book] = await Promise.all(["/info", "/phrases"].map(async path => (await fetch(base + path, { signal: limit() })).json()));
+    tries = book.recent.concat(book.saved).filter(p => p.lang === info.other_lang);
+    tryAt = 0;
+  } catch (e) { /* shown as no phrases */ }
+  showTry();
+};
+
+async function showTry() {
+  const phrase = theirPhrase();
+  $("tryphrase").textContent = phrase ? phrase.text : "";
+  $("trymeaning").textContent = phrase ? phrase.meaning : "";
+  $("tryroman").textContent = "";
+  $("trynote").textContent = phrase ? "" : "Short phrases " + otherName + " says will appear here. Talk a little first.";
+  $("tryhear").hidden = $("tryrec").hidden = !phrase;
+  $("trynext").hidden = tries.length < 2;
+  if (!phrase) return;
+  try {
+    const data = await (await fetch(base + "/phrases/" + phrase.id + "/romanised", { signal: limit() })).json();
+    if (theirPhrase() === phrase) $("tryroman").textContent = data.roman || "";
+  } catch (e) { /* the pronunciation is extra help */ }
+}
+
+$("trynext").onclick = () => { if (!attempt) { tryAt = (tryAt + 1) % tries.length; showTry(); } };
+$("tryhear").onclick = () => {
+  if (attempt || !theirPhrase()) return;
+  player.src = base + "/phrases/" + theirPhrase().id + "/audio";
+  player.play().catch(() => $("trynote").textContent = "Couldn't play it. Try again.");
+};
+
+async function asWav(blob) {   // every phone can play WAV, whatever it records in
+  const buffer = await ctx.decodeAudioData(await blob.arrayBuffer());
+  const off = new OfflineAudioContext(1, Math.ceil(buffer.duration * 16000), 16000), node = off.createBufferSource();
+  node.buffer = buffer;
+  node.connect(off.destination);
+  node.start();
+  const data = (await off.startRendering()).getChannelData(0);
+  const v = new DataView(new ArrayBuffer(44 + data.length * 2));
+  const put = (at, s) => [...s].forEach((c, i) => v.setUint8(at + i, c.charCodeAt(0)));
+  put(0, "RIFF"); v.setUint32(4, 36 + data.length * 2, true); put(8, "WAVEfmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  put(36, "data"); v.setUint32(40, data.length * 2, true);
+  data.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true));
+  return new Blob([v], { type: "audio/wav" });
+}
+
+$("tryrec").onclick = () => {
+  if (attempt) return attempt.state === "recording" && attempt.stop();
+  if (!theirPhrase() || playing) return;
+  player.pause();
+  const phrase = theirPhrase(), parts = [], rec = attempt = new MediaRecorder(stream), mine = session;
+  const stop = setTimeout(() => rec.state === "recording" && rec.stop(), 10000);
+  tellPlaying(true);   // their microphone waits, in case you are in the same room
+  rec.ondataavailable = e => parts.push(e.data);
+  rec.onstop = async () => {
+    clearTimeout(stop);
+    tellPlaying(false);
+    $("tryrec").textContent = "🎙️ Say it";
+    $("trynote").textContent = "Checking...";
+    try {
+      const form = new FormData();
+      form.append("audio", await asWav(new Blob(parts, { type: rec.mimeType })), "said.wav");
+      if (!live || mine !== session) return;
+      const res = await fetch(base + "/myself/" + phrase.id, { method: "POST", body: form, signal: limit() });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      $("trynote").textContent = data.ok ? "✓ Sent. " + otherName + " is hearing your own voice."
+        : (data.heard ? "I heard: " + data.heard + ". " : "I didn't catch that. ") + "Tap Hear it, then try again.";
+    } catch (e) {
+      $("trynote").textContent = "Couldn't check it. Try again.";
+    } finally {
+      attempt = null;
+    }
+  };
+  rec.start();
+  $("tryrec").textContent = "⏹ Done";
+  $("trynote").textContent = "Speak now...";
+};
+
+function closeTry() {
+  if ($("try").hidden) return;
+  $("try").hidden = true;
+  if (attempt && attempt.state === "recording") { attempt.onstop = () => { attempt = null; tellPlaying(false); }; attempt.stop(); }
+  recording = false;
+  lastTalk = Date.now();
+}
+$("tryclose").onclick = () => { closeTry(); if (live) cut(false); };
 
 // Ringer for the person being called, and the "it's ringing" tone for the caller.
 // Browsers only allow sound after the screen has been touched once, so the picture pulses too.

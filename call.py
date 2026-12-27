@@ -16,7 +16,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 import requests
-from flask import Flask, abort, jsonify, request, send_from_directory
+from flask import Flask, Response, abort, jsonify, request, send_from_directory
 
 import app as core  # reuses the translation and speech code from app.py
 
@@ -44,6 +44,8 @@ CHOSEN = set()  # who has already picked a language, so they are only asked once
 CURRENT = {}  # the call going on now, until it goes into the history
 LOG_LOCK = threading.Lock()
 CHECKS = {}   # recent sentences waiting for a meaning check, kept in memory only
+CLIPS = {}     # "Say it yourself": your own voice saying their words, in memory only
+SAID_WELL = 0.6   # how close what was recognised must be to the phrase
 VERDICTS = {}  # checks already done while translating, so they aren't paid for twice
 
 # Careful translation: check the meaning before speaking, and try other settings if it changed.
@@ -155,7 +157,7 @@ def activate(cid):
     NAMES["her"], LANG["her"] = CONTACTS[cid]["name"], CONTACTS[cid]["lang"]
     for box in (INBOX["me"], INBOX["her"], PHRASES["her"], HISTORY, RECENT):
         box.clear()
-    for store in (IDEAS, ASKED, CHECKS, DECLINED):
+    for store in (IDEAS, ASKED, CHECKS, CLIPS, VERDICTS, DECLINED):
         store.clear()
     SEEN.update(me=0.0, her=0.0)
     PLAYING.update(me=0.0, her=0.0)
@@ -216,7 +218,7 @@ def one_device_per_link():
         CLAIMED.setdefault(key, device)
     if request.endpoint not in ("page", "learn_page", "info", "ring") and key in CLAIMED and CLAIMED[key] != device:
         abort(403)
-    if request.endpoint in ("say", "idea", "ask", "add_voice", "listen_phrase", "romanise", "practise"):
+    if request.endpoint in ("say", "idea", "ask", "add_voice", "listen_phrase", "romanise", "practise", "say_myself"):
         now = time.time()
         recent = [t for t in USED.get(key, []) if now - t < 60]
         if len(recent) >= LIMIT:
@@ -804,6 +806,36 @@ def delete_phrase(key, phrase_id):
     return jsonify(ok=True)
 
 
+@call.post("/c/<key>/myself/<phrase_id>")
+def say_myself(key, phrase_id):
+    """You say one of their phrases in their language. If it can be made out, they hear your real voice."""
+    only_me(key)
+    phrase = find_phrase("me", phrase_id)
+    audio = request.files.get("audio")
+    if phrase["lang"] != LANG["her"] or not audio:
+        return jsonify(error="That phrase can't be used on this call."), 400
+    sound = audio.read()
+    try:
+        heard = core.sarvam("/speech-to-text", files={"file": ("said.wav", sound, "audio/wav")},
+                            data={"model": "saaras:v4", "mode": "transcribe", "language_code": phrase["lang"]})["transcript"]
+    except (RuntimeError, requests.RequestException, KeyError) as e:
+        print("Practice failed:", e)
+        return jsonify(error="Couldn't check it. Try again."), 502
+    heard = (heard or "").strip()
+    close = alike(" ".join(plain_words(phrase["text"])), " ".join(plain_words(heard)))
+    if close < SAID_WELL:
+        return jsonify(ok=False, heard=heard)
+    job = secrets.token_hex(16)
+    CLIPS[job] = sound
+    while len(CLIPS) > 10:
+        CLIPS.pop(next(iter(CLIPS)), None)
+    HISTORY.append((NAMES["me"], phrase["meaning"]))
+    trim(HISTORY, 50)
+    remember_line(phrase["text"])   # so their microphone picking it up doesn't send it back
+    deliver("her", {"id": job, "text": phrase["text"]})
+    return jsonify(ok=True, heard=heard)
+
+
 @call.get("/c/<key>/phrases/<phrase_id>/romanised")
 def romanise(key, phrase_id):
     phrase = find_phrase(role_for(key), phrase_id)
@@ -915,12 +947,17 @@ def ask(key, job):
     """Sends a suggested question to her, in her language."""
     if role_for(key) != "me" or job not in IDEAS:
         abort(404)
-    if job in ASKED:
-        return jsonify(sent=ASKED[job])
+    with NEWS:   # reserve it first, so two taps arriving together can't both send
+        if job in ASKED:
+            if ASKED[job] is None:
+                return jsonify(error="Still sending it."), 409
+            return jsonify(sent=ASKED[job])
+        ASKED[job] = None
     lang = LANG["her"]
     try:
         translated = translate(IDEAS[job], "en-IN", lang)
     except (RuntimeError, requests.RequestException, KeyError) as e:
+        ASKED.pop(job, None)   # it failed, so trying again is allowed
         return jsonify(error=str(e)), 502
     new = speech_job(translated, lang, load_voices().get("me", {}).get(request.args.get("speaker", ""), ""))
     HISTORY.append((NAMES["me"], IDEAS[job]))
@@ -975,6 +1012,9 @@ def audio(key, job):
     if not mine and not any(m["id"] == job for m in INBOX[role]):
         abort(404)
     core.log_time(f"sound-requested-by-{role}", time.time())
+    if job in CLIPS:   # a real recording, not a computer voice
+        sound = CLIPS[job]
+        return Response(sound, mimetype="audio/wav").make_conditional(request, accept_ranges=True, complete_length=len(sound))
     if job in ARRIVED:
         core.log_time("phrase-arrived-to-playback-request", ARRIVED.pop(job))
     return core.audio_stream(job)
