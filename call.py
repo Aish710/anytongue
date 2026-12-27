@@ -1030,4 +1030,4 @@ if __name__ == "__main__":
     for key, role in KEYS.items():
         print(f"\n{'YOUR' if role == 'me' else 'THEIR'} link:  {base}/c/{key}")
     print("\nEach person picks their language on their own screen. Add ?setup=1 to THEIR link to record their voice.\n")
-    call.run(host="127.0.0.1", port=5002, threaded=True)
+    call.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5002)), threaded=True)
